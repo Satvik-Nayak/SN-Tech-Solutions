@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071223">
+<title>Services | SN Tech Solutions</title>
+<meta name="description" content="Explore lead generation, marketing, software development, industry solutions and IT infrastructure services from SN Tech Solutions in Ankola.">
+<link rel="icon" href="assets/logo.webp" type="image/webp">
+<link rel="stylesheet" href="styles.css">
+<script src="site.js" defer></script>
+<script src="services.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="pin" viewbox="0 0 24 24"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></symbol>
+<symbol id="phone" viewbox="0 0 24 24"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2c-3-1.5-5.5-4-7-7l2-2-2-5Z"></path></symbol>
+<symbol id="mail" viewbox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m4 7 8 6 8-6"></path></symbol>
+<symbol id="code" viewbox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"></path></symbol>
+<symbol id="laptop" viewbox="0 0 24 24"><path d="M4 17V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v12M2 17h20v2a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1Z"></path></symbol>
+<symbol id="sales-icon" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1"></circle></symbol>
+<symbol id="marketing-icon" viewbox="0 0 24 24"><path d="M3 3v18h18M7 16l4-5 4 2 6-7m-5 0h5v5"></path></symbol>
+<symbol id="network" viewbox="0 0 24 24"><rect x="8" y="2" width="8" height="6" rx="1"></rect><rect x="2" y="16" width="8" height="6" rx="1"></rect><rect x="14" y="16" width="8" height="6" rx="1"></rect><path d="M12 8v4m-6 4v-4h12v4"></path></symbol>
+<symbol id="camera" viewbox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"></rect><path d="m16 10 6-3v10l-6-3"></path></symbol>
+<symbol id="lock" viewbox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"></path></symbol>
+<symbol id="speaker" viewbox="0 0 24 24"><path d="M3 9h4l9-5v16l-9-5H3Zm4 6 2 6m10-12a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"></path></symbol>
+</svg>
+<header class="header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="SN Tech Solutions home"><img src="assets/logo.webp" width="43" height="43" alt=""><span>SN TECH <b>SOLUTIONS</b></span></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="index.html">Home</a><a href="services.html" aria-current="page">Services</a><a href="#service-video">Video overview</a><a href="index.html#internships">Internships</a><a href="insights.html">Insights</a><a class="button nav-button" href="index.html#contact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="service-hero" aria-labelledby="services-title">
+    <div class="wrap service-hero-inner">
+      <div>
+        <p class="eyebrow"><span></span> Services</p>
+        <h1 id="services-title">Find the right service for your business.</h1>
+        <p>Browse sales, marketing, software and infrastructure services. Choose an offering to start an enquiry with our team in Ankola.</p>
+        <div class="hero-actions"><a class="button primary" href="#service-catalogue">Browse services</a><a class="button outline" href="#service-video">Watch the overview</a></div>
+      </div>
+      <img src="assets/photos/abstract.webp" width="1672" height="941" alt="">
+    </div>
+  </section>
+  <section class="section service-catalogue" id="service-catalogue" aria-labelledby="catalogue-title">
+    <div class="wrap">
+      <h2 id="catalogue-title">Browse the catalogue</h2>
+      <div class="catalogue-controls" hidden>
+        <label for="service-search">Search services</label>
+        <input id="service-search" type="search" placeholder="Try SEO, CRM or CCTV">
+        <div class="category-filters" role="group" aria-label="Filter by service category">
+          <button type="button" data-category="all" aria-pressed="true">All services</button>
+          <button type="button" data-category="sales" aria-pressed="false">Lead Generation &amp; Sales</button>
+          <button type="button" data-category="marketing" aria-pressed="false">Marketing &amp; Advertising</button>
+          <button type="button" data-category="development" aria-pressed="false">Custom Development &amp; IT Solutions</button>
+          <button type="button" data-category="industries" aria-pressed="false">Industries &amp; Solutions</button>
+          <button type="button" data-category="infrastructure" aria-pressed="false">IT Infrastructure &amp; Support</button>
+        </div>
+      </div>
+      <p class="result-count" role="status" aria-live="polite"></p>
+      <div class="result-empty" hidden><p>No services match your search.</p><button type="button" class="button dark-button">Clear filters</button></div>
+      <div class="entry-grid">
+        <article class="service-entry" data-category="sales">
+          <img src="assets/photos/leadgen.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#sales-icon"></use></svg><span>Lead Generation &amp; Sales</span></div>
+          <h2>B2B Lead Generation</h2>
+          <p>Define your ideal customer and identify companies and decision-makers that fit.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Ideal customer profile definition and account mapping</li><li>Verified contact research with role and company context</li><li>Email, LinkedIn and phone outreach sequences</li><li>Lead qualification and hand-off notes for your sales team</li></ul></details><a href="index.html?topic=B2B+Lead+Generation#contact" aria-label="Enquire about B2B Lead Generation">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="sales">
+          <img src="assets/photos/biztech.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#sales-icon"></use></svg><span>Lead Generation &amp; Sales</span></div>
+          <h2>LinkedIn Lead Generation</h2>
+          <p>Research prospects and plan professional, personalised outreach on LinkedIn.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Profile and positioning review for founders or sales reps</li><li>Target list building using role, industry and company filters</li><li>Personalised connection and message sequences</li><li>Content touchpoints that warm prospects before the ask</li></ul></details><a href="index.html?topic=LinkedIn+Lead+Generation#contact" aria-label="Enquire about LinkedIn Lead Generation">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="sales">
+          <img src="assets/photos/localgrowth.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#sales-icon"></use></svg><span>Lead Generation &amp; Sales</span></div>
+          <h2>Customer Lead Generation</h2>
+          <p>Create enquiry campaigns and landing pages that turn interest into follow-up opportunities.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Offer and landing page messaging built to convert</li><li>Lead capture forms with validation and consent</li><li>Campaigns across search, social and local channels</li><li>Lead routing to your team by location, product or service</li></ul></details><a href="index.html?topic=Customer+Lead+Generation#contact" aria-label="Enquire about Customer Lead Generation">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="sales">
+          <img src="assets/photos/corporate.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#sales-icon"></use></svg><span>Lead Generation &amp; Sales</span></div>
+          <h2>Appointment Setting</h2>
+          <p>Qualify enquiries and arrange discovery calls for your sales team.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Qualification questions agreed with your team</li><li>Calendar scheduling with reminders and rescheduling</li><li>Pre-call briefs so your reps start informed</li><li>Confirmation and follow-up to reduce no-shows</li></ul></details><a href="index.html?topic=Appointment+Setting#contact" aria-label="Enquire about Appointment Setting">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="sales">
+          <img src="assets/photos/marketing.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#sales-icon"></use></svg><span>Lead Generation &amp; Sales</span></div>
+          <h2>Demand Generation</h2>
+          <p>Plan campaigns and content that build interest before buyers are ready to enquire.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Buyer journey mapping and content themes</li><li>Search, social, email and webinar touchpoints</li><li>Content assets that answer real buyer questions</li><li>Campaign measurement across the funnel</li></ul></details><a href="index.html?topic=Demand+Generation#contact" aria-label="Enquire about Demand Generation">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="sales">
+          <img src="assets/photos/leadgen.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#sales-icon"></use></svg><span>Lead Generation &amp; Sales</span></div>
+          <h2>Outsourced Sales Support</h2>
+          <p>Get help with prospect research, lead qualification and pipeline follow-up.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Dedicated outbound and follow-up support</li><li>CRM hygiene, data entry and pipeline updates</li><li>Inbound enquiry response within agreed windows</li><li>Scripts and playbooks created with your input</li></ul></details><a href="index.html?topic=Outsourced+Sales+Support#contact" aria-label="Enquire about Outsourced Sales Support">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="sales">
+          <img src="assets/photos/biztech.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#sales-icon"></use></svg><span>Lead Generation &amp; Sales</span></div>
+          <h2>Sales Consulting</h2>
+          <p>Review your sales process, handoffs and pipeline to find where opportunities stall.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Audit of current process, tools and messaging</li><li>Sales funnel and stage definition</li><li>Pricing and proposal structure review</li><li>CRM and reporting recommendations</li></ul></details><a href="index.html?topic=Sales+Consulting#contact" aria-label="Enquire about Sales Consulting">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="sales">
+          <img src="assets/photos/education.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#sales-icon"></use></svg><span>Lead Generation &amp; Sales</span></div>
+          <h2>Sales Training</h2>
+          <p>Build team skills in discovery, qualification and follow-up.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Discovery and qualification frameworks</li><li>Objection handling and follow-up discipline</li><li>Demo, presentation and proposal skills</li><li>Role-play sessions using your real scenarios</li></ul></details><a href="index.html?topic=Sales+Training#contact" aria-label="Enquire about Sales Training">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="sales">
+          <img src="assets/photos/operations.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#sales-icon"></use></svg><span>Lead Generation &amp; Sales</span></div>
+          <h2>Business Growth &amp; GTM Consulting</h2>
+          <p>Clarify your audience, offer and channels before launching a service or entering a market.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Market and competitor landscape review</li><li>Positioning, messaging and offer design</li><li>Channel and budget allocation plan</li><li>Launch roadmap with owners and milestones</li></ul></details><a href="index.html?topic=Business+Growth+%26+GTM+Consulting#contact" aria-label="Enquire about Business Growth &amp; GTM Consulting">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="sales">
+          <img src="assets/photos/software.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#sales-icon"></use></svg><span>Lead Generation &amp; Sales</span></div>
+          <h2>White-label IT Partnerships</h2>
+          <p>Work with a technical delivery partner on projects you manage under your own brand.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>White-label web, software and infrastructure delivery</li><li>Your branding, domain and client communication</li><li>Clear scope, timelines and documentation</li><li>Confidentiality and non-disclosure agreements</li></ul></details><a href="index.html?topic=White-label+IT+Partnerships#contact" aria-label="Enquire about White-label IT Partnerships">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="sales">
+          <img src="assets/photos/leadgen.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#sales-icon"></use></svg><span>Lead Generation &amp; Sales</span></div>
+          <h2>Business Development Services</h2>
+          <p>Identify new markets and partnership opportunities, then plan how to pursue them.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Partner and channel opportunity mapping</li><li>Outreach to potential partners and distributors</li><li>Proposal and commercial model support</li><li>Meeting coordination and relationship follow-through</li></ul></details><a href="index.html?topic=Business+Development+Services#contact" aria-label="Enquire about Business Development Services">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="marketing">
+          <img src="assets/photos/marketing.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#marketing-icon"></use></svg><span>Marketing &amp; Advertising</span></div>
+          <h2>SEO (Search Engine Optimization)</h2>
+          <p>Improve site structure, content and on-page signals so search engines can understand your pages.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Technical audit: crawlability, indexing, speed and site structure</li><li>Keyword and intent mapping to real pages</li><li>On-page optimisation and internal linking</li><li>Content briefs and optimisation of existing pages</li></ul></details><a href="index.html?topic=SEO+%28Search+Engine+Optimization%29#contact" aria-label="Enquire about SEO (Search Engine Optimization)">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="marketing">
+          <img src="assets/photos/operations.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#marketing-icon"></use></svg><span>Marketing &amp; Advertising</span></div>
+          <h2>AEO (Answer Engine Optimization)</h2>
+          <p>Structure useful answers and supporting content for answer engines and featured results.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Question and intent research for answer-driven search</li><li>Structured data and schema implementation</li><li>Answer-first content formatting and FAQ blocks</li><li>Entity and brand consistency across the web</li></ul></details><a href="index.html?topic=AEO+%28Answer+Engine+Optimization%29#contact" aria-label="Enquire about AEO (Answer Engine Optimization)">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="marketing">
+          <img src="assets/photos/software.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#marketing-icon"></use></svg><span>Marketing &amp; Advertising</span></div>
+          <h2>GEO (Generative Engine Optimization)</h2>
+          <p>Make your content clear, attributable and easier for generative search systems to interpret.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Topical authority mapping and content clusters</li><li>Citation-ready content with clear sourcing</li><li>Brand mention and entity consistency</li><li>Technical signals: schema, speed and clean HTML</li></ul></details><a href="index.html?topic=GEO+%28Generative+Engine+Optimization%29#contact" aria-label="Enquire about GEO (Generative Engine Optimization)">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="marketing">
+          <img src="assets/photos/mobile.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#marketing-icon"></use></svg><span>Marketing &amp; Advertising</span></div>
+          <h2>Social Media Management</h2>
+          <p>Plan content, publish on a schedule and review engagement across your social channels.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Content calendar and monthly planning</li><li>Post design, copywriting and scheduling</li><li>Platform-native formats for each channel</li><li>Community monitoring and response guidelines</li></ul></details><a href="index.html?topic=Social+Media+Management#contact" aria-label="Enquire about Social Media Management">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="marketing">
+          <img src="assets/photos/leadgen.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#marketing-icon"></use></svg><span>Marketing &amp; Advertising</span></div>
+          <h2>LinkedIn Marketing</h2>
+          <p>Build a publishing plan and improve your company’s presence on LinkedIn.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Company page and profile optimisation</li><li>Thought-leadership content for founders and teams</li><li>Audience targeting for sponsored content and ads</li><li>Lead capture forms and landing page alignment</li></ul></details><a href="index.html?topic=LinkedIn+Marketing#contact" aria-label="Enquire about LinkedIn Marketing">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="marketing">
+          <img src="assets/photos/localgrowth.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#marketing-icon"></use></svg><span>Marketing &amp; Advertising</span></div>
+          <h2>Business Branding</h2>
+          <p>Develop consistent visual identity and messaging across your website and marketing materials.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Brand positioning and messaging foundations</li><li>Logo, colour, typography and layout systems</li><li>Brand guidelines your team can actually use</li><li>Templates for proposals, decks and social posts</li></ul></details><a href="index.html?topic=Business+Branding#contact" aria-label="Enquire about Business Branding">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="marketing">
+          <img src="assets/photos/saas.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#marketing-icon"></use></svg><span>Marketing &amp; Advertising</span></div>
+          <h2>Google Ads Management</h2>
+          <p>Set up and manage Google Ads campaigns with conversion tracking and budget reviews.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Account structure, keyword and audience planning</li><li>Ad copy, extensions and landing page alignment</li><li>Conversion tracking and call tracking setup</li><li>Negative keyword and budget management</li></ul></details><a href="index.html?topic=Google+Ads+Management#contact" aria-label="Enquire about Google Ads Management">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="marketing">
+          <img src="assets/photos/marketing.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#marketing-icon"></use></svg><span>Marketing &amp; Advertising</span></div>
+          <h2>Meta Ads Management</h2>
+          <p>Plan Facebook and Instagram campaigns, test creative and assess results.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Audience research and campaign structure</li><li>Creative direction for images, video and carousels</li><li>Pixel and conversion tracking setup</li><li>Retargeting and lookalike audience strategies</li></ul></details><a href="index.html?topic=Meta+Ads+Management#contact" aria-label="Enquire about Meta Ads Management">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="marketing">
+          <img src="assets/photos/ai.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#marketing-icon"></use></svg><span>Marketing &amp; Advertising</span></div>
+          <h2>ChatGPT Advertising Strategy</h2>
+          <p>Assess whether ChatGPT advertising fits your audience and plan creative and measurement.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Readiness assessment of your brand and content</li><li>Review of current conversational visibility</li><li>Messaging and content structure for AI-driven discovery</li><li>Guidance on emerging ad formats and platform policies</li></ul></details><a href="index.html?topic=ChatGPT+Advertising+Strategy#contact" aria-label="Enquire about ChatGPT Advertising Strategy">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="marketing">
+          <img src="assets/photos/mobile.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#marketing-icon"></use></svg><span>Marketing &amp; Advertising</span></div>
+          <h2>App Install Campaigns</h2>
+          <p>Promote mobile app installs and measure the actions users take after downloading.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Channel selection across search, social and display networks</li><li>Creative and store listing alignment</li><li>Tracking setup for installs and in-app events</li><li>Audience and budget optimisation</li></ul></details><a href="index.html?topic=App+Install+Campaigns#contact" aria-label="Enquire about App Install Campaigns">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="marketing">
+          <img src="assets/photos/operations.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#marketing-icon"></use></svg><span>Marketing &amp; Advertising</span></div>
+          <h2>Paid Advertising Management</h2>
+          <p>Coordinate budgets, creative tests and reporting across paid channels.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Cross-platform strategy and budget allocation</li><li>Campaign setup, tracking and QA</li><li>Creative and copy testing cadence</li><li>Landing page and conversion recommendations</li></ul></details><a href="index.html?topic=Paid+Advertising+Management#contact" aria-label="Enquire about Paid Advertising Management">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="marketing">
+          <img src="assets/photos/biztech.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#marketing-icon"></use></svg><span>Marketing &amp; Advertising</span></div>
+          <h2>Digital Marketing Consulting</h2>
+          <p>Audit your current marketing activities and prioritise the improvements worth making first.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Audit of current channels, tools and spend</li><li>Funnel and attribution review</li><li>Channel and budget recommendations</li><li>Team and agency structure advice</li></ul></details><a href="index.html?topic=Digital+Marketing+Consulting#contact" aria-label="Enquire about Digital Marketing Consulting">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="marketing">
+          <img src="assets/photos/localgrowth.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#marketing-icon"></use></svg><span>Marketing &amp; Advertising</span></div>
+          <h2>Local SEO &amp; Google Business Profile Optimization</h2>
+          <p>Improve your business profile, location information and visibility in local search.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Google Business Profile setup, categories and optimisation</li><li>Business information consistency across directories</li><li>Local landing pages and location signals</li><li>Review request workflows and response guidance</li></ul></details><a href="index.html?topic=Local+SEO+%26+Google+Business+Profile+Optimization#contact" aria-label="Enquire about Local SEO &amp; Google Business Profile Optimization">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="marketing">
+          <img src="assets/photos/saas.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#marketing-icon"></use></svg><span>Marketing &amp; Advertising</span></div>
+          <h2>Website Traffic Optimization</h2>
+          <p>Use analytics to understand which pages attract visitors and where you lose enquiries.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Analytics and behaviour review of key pages</li><li>Page speed and Core Web Vitals improvements</li><li>Messaging, layout and call-to-action refinement</li><li>Form and checkout friction reduction</li></ul></details><a href="index.html?topic=Website+Traffic+Optimization#contact" aria-label="Enquire about Website Traffic Optimization">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="development">
+          <img src="assets/photos/software.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#code"></use></svg><span>Custom Development &amp; IT Solutions</span></div>
+          <h2>Custom Software Development</h2>
+          <p>Design and build software around your team’s workflows and reporting needs.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Requirements discovery and workflow mapping</li><li>Architecture, tech stack and data model design</li><li>Iterative development with staging access and demos</li><li>Testing, documentation and deployment</li></ul></details><a href="index.html?topic=Custom+Software+Development#contact" aria-label="Enquire about Custom Software Development">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="development">
+          <img src="assets/photos/operations.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#code"></use></svg><span>Custom Development &amp; IT Solutions</span></div>
+          <h2>Website Development</h2>
+          <p>Create a responsive website with clear navigation and a straightforward way to enquire.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Custom design aligned to your brand</li><li>Mobile-first responsive development</li><li>Content structure and on-page SEO foundations</li><li>Performance, accessibility and security best practices</li></ul></details><a href="index.html?topic=Website+Development#contact" aria-label="Enquire about Website Development">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="development">
+          <img src="assets/photos/ecommerce.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#code"></use></svg><span>Custom Development &amp; IT Solutions</span></div>
+          <h2>E-commerce Website Development</h2>
+          <p>Build an online store with product pages, payments and order workflows.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Catalogue, pricing and inventory structure</li><li>Cart and checkout experience optimisation</li><li>Payment gateway and shipping integrations</li><li>Order, customer and tax management</li></ul></details><a href="index.html?topic=E-commerce+Website+Development#contact" aria-label="Enquire about E-commerce Website Development">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="development">
+          <img src="assets/photos/mobile.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#code"></use></svg><span>Custom Development &amp; IT Solutions</span></div>
+          <h2>Mobile Application Development</h2>
+          <p>Develop a mobile app around the tasks customers or field teams need to complete.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Product scoping and user flow design</li><li>Native or cross-platform development</li><li>Backend APIs, authentication and data sync</li><li>Push notifications and device integrations</li></ul></details><a href="index.html?topic=Mobile+Application+Development#contact" aria-label="Enquire about Mobile Application Development">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="development">
+          <img src="assets/photos/saas.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#code"></use></svg><span>Custom Development &amp; IT Solutions</span></div>
+          <h2>MVP Development</h2>
+          <p>Define and build the essential features needed to test a product idea.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Scope definition focused on the core value</li><li>Rapid design and prototype</li><li>Build of essential features only</li><li>Deployment and early-user feedback loops</li></ul></details><a href="index.html?topic=MVP+Development#contact" aria-label="Enquire about MVP Development">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="development">
+          <img src="assets/photos/biztech.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#code"></use></svg><span>Custom Development &amp; IT Solutions</span></div>
+          <h2>UI/UX Design</h2>
+          <p>Design user journeys, interfaces and prototypes your team can review before development.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>User research, flows and information architecture</li><li>Wireframes and interactive prototypes</li><li>Visual design systems and component libraries</li><li>Accessibility and responsive design standards</li></ul></details><a href="index.html?topic=UI%2FUX+Design#contact" aria-label="Enquire about UI/UX Design">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="development">
+          <img src="assets/photos/ai.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#code"></use></svg><span>Custom Development &amp; IT Solutions</span></div>
+          <h2>AI Automation &amp; AI Agents</h2>
+          <p>Identify repetitive tasks and build automation or AI agents with clear review points.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Workflow audit to find high-value automation opportunities</li><li>AI agents for support, lead handling, document processing and internal tasks</li><li>Integration with your existing tools, CRM and databases</li><li>Guardrails, human-in-the-loop review and logging</li></ul></details><a href="index.html?topic=AI+Automation+%26+AI+Agents#contact" aria-label="Enquire about AI Automation &amp; AI Agents">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="development">
+          <img src="assets/photos/manufacturing.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#code"></use></svg><span>Custom Development &amp; IT Solutions</span></div>
+          <h2>ERP Implementation</h2>
+          <p>Map business processes, configure ERP modules and plan data migration and training.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Process mapping and requirement documentation</li><li>ERP selection and fit assessment</li><li>Configuration, data migration and integration</li><li>User training and change management support</li></ul></details><a href="index.html?topic=ERP+Implementation#contact" aria-label="Enquire about ERP Implementation">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="development">
+          <img src="assets/photos/network.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#code"></use></svg><span>Custom Development &amp; IT Solutions</span></div>
+          <h2>Cloud Solutions &amp; DevOps</h2>
+          <p>Set up cloud environments, deployment pipelines and monitoring for your applications.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Cloud architecture and environment setup</li><li>CI/CD pipelines and automated deployments</li><li>Containers, infrastructure as code and monitoring</li><li>Backup, recovery and security hardening</li></ul></details><a href="index.html?topic=Cloud+Solutions+%26+DevOps#contact" aria-label="Enquire about Cloud Solutions &amp; DevOps">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="development">
+          <img src="assets/photos/operations.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#code"></use></svg><span>Custom Development &amp; IT Solutions</span></div>
+          <h2>Business Management Software</h2>
+          <p>Combine activities such as scheduling, inventory and reporting in one system.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Modules for tasks, teams, inventory, billing and documents</li><li>Role-based access and approval workflows</li><li>Dashboards and management reporting</li><li>Mobile access for staff on the move</li></ul></details><a href="index.html?topic=Business+Management+Software#contact" aria-label="Enquire about Business Management Software">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="development">
+          <img src="assets/photos/leadgen.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#code"></use></svg><span>Custom Development &amp; IT Solutions</span></div>
+          <h2>CRM Development &amp; Integration</h2>
+          <p>Set up or extend your CRM and connect it to forms, sales workflows and reporting.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>CRM selection, setup and customisation</li><li>Pipeline, fields and automation configuration</li><li>Integration with websites, forms, email, WhatsApp and telephony</li><li>Data migration and cleanup</li></ul></details><a href="index.html?topic=CRM+Development+%26+Integration#contact" aria-label="Enquire about CRM Development &amp; Integration">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="development">
+          <img src="assets/photos/saas.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#code"></use></svg><span>Custom Development &amp; IT Solutions</span></div>
+          <h2>Database Management</h2>
+          <p>Organise business data and plan backups, migration and routine maintenance.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Schema design and data modelling</li><li>Query and index optimisation</li><li>Backup, restore and disaster recovery planning</li><li>Migration between platforms or versions</li></ul></details><a href="index.html?topic=Database+Management#contact" aria-label="Enquire about Database Management">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="development">
+          <img src="assets/photos/software.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#code"></use></svg><span>Custom Development &amp; IT Solutions</span></div>
+          <h2>API Development &amp; Integration</h2>
+          <p>Build and connect APIs that let applications share data and trigger workflows.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>REST API design, documentation and versioning</li><li>Integration with third-party platforms and webhooks</li><li>Authentication, rate limiting and security practices</li><li>Error handling, logging and retry strategies</li></ul></details><a href="index.html?topic=API+Development+%26+Integration#contact" aria-label="Enquire about API Development &amp; Integration">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="development">
+          <img src="assets/photos/infra.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#code"></use></svg><span>Custom Development &amp; IT Solutions</span></div>
+          <h2>IT Infrastructure Solutions</h2>
+          <p>Plan the network, devices and supporting systems needed to run your operations.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Site survey and infrastructure planning</li><li>Network, Wi-Fi, server and storage setup</li><li>Device procurement, imaging and deployment</li><li>Security, backup and access control</li></ul></details><a href="index.html?topic=IT+Infrastructure+Solutions#contact" aria-label="Enquire about IT Infrastructure Solutions">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="development">
+          <img src="assets/photos/corporate.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#code"></use></svg><span>Custom Development &amp; IT Solutions</span></div>
+          <h2>All Software Development Projects</h2>
+          <p>Scope a software project, review technical options and define a build plan.</p>
+          <a href="index.html?topic=All+Software+Development+Projects#contact" aria-label="Enquire about All Software Development Projects">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="industries">
+          <img src="assets/photos/ai.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#network"></use></svg><span>Industries &amp; Solutions</span></div>
+          <h2>B2B SaaS &amp; AI Solutions</h2>
+          <p>Build SaaS workflows, integrations and AI features around a business customer’s needs.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Product and feature development</li><li>AI features, agents and workflow automation</li><li>Integrations with customer systems and APIs</li><li>Performance, security and reliability improvements</li></ul></details><a href="index.html?topic=B2B+SaaS+%26+AI+Solutions#contact" aria-label="Enquire about B2B SaaS &amp; AI Solutions">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="industries">
+          <img src="assets/photos/fintech.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#network"></use></svg><span>Industries &amp; Solutions</span></div>
+          <h2>Fintech Solutions</h2>
+          <p>Develop workflows for financial operations, payments and integrations.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Payment gateway and banking integrations</li><li>KYC, onboarding and document workflows</li><li>Ledgers, reconciliation and reporting</li><li>Role-based access, audit trails and logging</li></ul></details><a href="index.html?topic=Fintech+Solutions#contact" aria-label="Enquire about Fintech Solutions">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="industries">
+          <img src="assets/photos/construction.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#network"></use></svg><span>Industries &amp; Solutions</span></div>
+          <h2>Construction &amp; Interior Solutions</h2>
+          <p>Set up tools for quotations, project tracking and site coordination.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Lead capture and quotation workflows</li><li>Project, site and task tracking</li><li>Vendor, material and payment records</li><li>Portfolio websites and project galleries</li></ul></details><a href="index.html?topic=Construction+%26+Interior+Solutions#contact" aria-label="Enquire about Construction &amp; Interior Solutions">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="industries">
+          <img src="assets/photos/realestate.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#network"></use></svg><span>Industries &amp; Solutions</span></div>
+          <h2>Real Estate Technology</h2>
+          <p>Build property listings, enquiry workflows and CRM connections.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Property listing websites and microsites</li><li>Lead capture, routing and CRM integration</li><li>Virtual tour, gallery and media integration</li><li>Automated follow-up and reporting</li></ul></details><a href="index.html?topic=Real+Estate+Technology#contact" aria-label="Enquire about Real Estate Technology">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="industries">
+          <img src="assets/photos/manufacturing.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#network"></use></svg><span>Industries &amp; Solutions</span></div>
+          <h2>Manufacturing IT Solutions</h2>
+          <p>Connect production, inventory and reporting tools with shop-floor systems.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>ERP implementation and customisation</li><li>Production, inventory and quality tracking</li><li>Shop-floor networking and device setup</li><li>Integration with suppliers, customers and accounting</li></ul></details><a href="index.html?topic=Manufacturing+IT+Solutions#contact" aria-label="Enquire about Manufacturing IT Solutions">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="industries">
+          <img src="assets/photos/retail.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#network"></use></svg><span>Industries &amp; Solutions</span></div>
+          <h2>Retail &amp; E-commerce Solutions</h2>
+          <p>Connect online sales, stock visibility and order workflows for retail teams.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>E-commerce website and marketplace setup</li><li>POS, inventory and accounting integration</li><li>Order, returns and customer management</li><li>Local SEO, ads and retention campaigns</li></ul></details><a href="index.html?topic=Retail+%26+E-commerce+Solutions#contact" aria-label="Enquire about Retail &amp; E-commerce Solutions">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="industries">
+          <img src="assets/photos/education.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#network"></use></svg><span>Industries &amp; Solutions</span></div>
+          <h2>Educational Institution IT Solutions</h2>
+          <p>Support school and college operations with websites, admissions workflows and campus IT.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Institution websites and admissions portals</li><li>Enquiry, admission and communication workflows</li><li>Campus networking, Wi-Fi and computer labs</li><li>CCTV, access control and campus security</li></ul></details><a href="index.html?topic=Educational+Institution+IT+Solutions#contact" aria-label="Enquire about Educational Institution IT Solutions">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="industries">
+          <img src="assets/photos/healthcare.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#network"></use></svg><span>Industries &amp; Solutions</span></div>
+          <h2>Healthcare IT Solutions</h2>
+          <p>Plan appointment workflows, patient-facing sites and infrastructure for care settings.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Clinic and hospital websites with appointment booking</li><li>Practice management and record workflows</li><li>Secure networking, access control and CCTV</li><li>Backup, disaster recovery and data protection</li></ul></details><a href="index.html?topic=Healthcare+IT+Solutions#contact" aria-label="Enquire about Healthcare IT Solutions">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="industries">
+          <img src="assets/photos/hospitality.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#network"></use></svg><span>Industries &amp; Solutions</span></div>
+          <h2>Hospitality &amp; Hotel IT Solutions</h2>
+          <p>Build guest-facing websites and support networks, communications and other site technology.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Hotel and restaurant websites with direct enquiry and booking</li><li>Guest Wi-Fi and property networking</li><li>CCTV, access control and safety systems</li><li>Communication systems and front-desk tools</li></ul></details><a href="index.html?topic=Hospitality+%26+Hotel+IT+Solutions#contact" aria-label="Enquire about Hospitality &amp; Hotel IT Solutions">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="industries">
+          <img src="assets/photos/corporate.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#network"></use></svg><span>Industries &amp; Solutions</span></div>
+          <h2>Corporate Office IT Solutions</h2>
+          <p>Plan office networks, device setups, meeting communications and support.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Office network, Wi-Fi and server setup</li><li>Laptops, desktops, printers and peripherals</li><li>CCTV, access control and visitor management</li><li>EPABX, intercom and conferencing setup</li></ul></details><a href="index.html?topic=Corporate+Office+IT+Solutions#contact" aria-label="Enquire about Corporate Office IT Solutions">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="industries">
+          <img src="assets/photos/cctv.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#network"></use></svg><span>Industries &amp; Solutions</span></div>
+          <h2>CCTV &amp; Security Solutions</h2>
+          <p>Choose surveillance and access systems based on your site layout and requirements.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Site survey and coverage planning</li><li>Camera, recorder and storage selection</li><li>Installation, cabling and configuration</li><li>Remote viewing and mobile access setup</li></ul></details><a href="index.html?topic=CCTV+%26+Security+Solutions#contact" aria-label="Enquire about CCTV &amp; Security Solutions">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="industries">
+          <img src="assets/photos/network.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#network"></use></svg><span>Industries &amp; Solutions</span></div>
+          <h2>Networking &amp; Server Infrastructure</h2>
+          <p>Set up network and server infrastructure sized to your location and workloads.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Structured cabling and rack setup</li><li>Switches, routers, firewalls and Wi-Fi</li><li>Server, storage and backup configuration</li><li>Network segmentation and security</li></ul></details><a href="index.html?topic=Networking+%26+Server+Infrastructure#contact" aria-label="Enquire about Networking &amp; Server Infrastructure">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="infrastructure">
+          <img src="assets/photos/cctv.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#laptop"></use></svg><span>IT Infrastructure &amp; Support</span></div>
+          <h2>CCTV &amp; Surveillance</h2>
+          <p>Plan and install HD, IP, wireless or solar CCTV for your premises.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Site survey and camera placement plan</li><li>IP and analogue camera options to suit your budget</li><li>Recording, storage and retention setup</li><li>Remote viewing on mobile and desktop</li></ul></details><a href="index.html?topic=CCTV+%26+Surveillance#contact" aria-label="Enquire about CCTV &amp; Surveillance">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="infrastructure">
+          <img src="assets/photos/network.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#laptop"></use></svg><span>IT Infrastructure &amp; Support</span></div>
+          <h2>Networking &amp; Servers</h2>
+          <p>Set up wired and wireless networks, servers and firewalls for your site.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Structured cabling, patching and racks</li><li>Routers, switches, firewalls and Wi-Fi access points</li><li>Server installation, virtualisation and storage</li><li>Network security, segmentation and monitoring</li></ul></details><a href="index.html?topic=Networking+%26+Servers#contact" aria-label="Enquire about Networking &amp; Servers">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="infrastructure">
+          <img src="assets/photos/operations.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#laptop"></use></svg><span>IT Infrastructure &amp; Support</span></div>
+          <h2>Computer &amp; Laptop Solutions</h2>
+          <p>Get help choosing, servicing or replacing computers, laptops and printers.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>New and refurbished device guidance and supply</li><li>Setup, configuration and data transfer</li><li>SSD, memory and component upgrades</li><li>Printer, scanner and peripheral support</li></ul></details><a href="index.html?topic=Computer+%26+Laptop+Solutions#contact" aria-label="Enquire about Computer &amp; Laptop Solutions">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="infrastructure">
+          <img src="assets/photos/corporate.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#laptop"></use></svg><span>IT Infrastructure &amp; Support</span></div>
+          <h2>Access Control &amp; Security</h2>
+          <p>Manage entry and attendance with digital locks and biometric systems.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Biometric, RFID and mobile credential options</li><li>Door controllers, locks and gate integration</li><li>Attendance software and reporting</li><li>Visitor management workflows</li></ul></details><a href="index.html?topic=Access+Control+%26+Security#contact" aria-label="Enquire about Access Control &amp; Security">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="infrastructure">
+          <img src="assets/photos/infra.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#laptop"></use></svg><span>IT Infrastructure &amp; Support</span></div>
+          <h2>Power Backup Solutions</h2>
+          <p>Plan backup power for critical equipment based on load and runtime needs.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Load assessment and backup sizing</li><li>UPS, inverter and battery solutions</li><li>Power conditioning and surge protection</li><li>Installation, testing and safety compliance</li></ul></details><a href="index.html?topic=Power+Backup+Solutions#contact" aria-label="Enquire about Power Backup Solutions">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="infrastructure">
+          <img src="assets/photos/hospitality.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#laptop"></use></svg><span>IT Infrastructure &amp; Support</span></div>
+          <h2>Communication Systems</h2>
+          <p>Select and set up intercoms, video door phones or public address systems.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>EPABX and IP telephony setup</li><li>Intercom systems for offices and residential buildings</li><li>Video door phones and entry communication</li><li>Conference room audio and video setup</li></ul></details><a href="index.html?topic=Communication+Systems#contact" aria-label="Enquire about Communication Systems">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="infrastructure">
+          <img src="assets/photos/construction.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#laptop"></use></svg><span>IT Infrastructure &amp; Support</span></div>
+          <h2>Fire Safety Systems</h2>
+          <p>Discuss fire alarm system options for your building and operating needs.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Site assessment and system design</li><li>Smoke, heat and gas detection</li><li>Alarm panels, sirens and notification</li><li>Extinguisher supply and placement guidance</li></ul></details><a href="index.html?topic=Fire+Safety+Systems#contact" aria-label="Enquire about Fire Safety Systems">Enquire about this service</a>
+        </article>
+        <article class="service-entry" data-category="infrastructure">
+          <img src="assets/photos/infra.webp" alt="" width="840" height="525" loading="lazy" decoding="async" class="entry-photo"><div class="entry-category"><svg aria-hidden="true"><use href="#laptop"></use></svg><span>IT Infrastructure &amp; Support</span></div>
+          <h2>AMC &amp; IT Support</h2>
+          <p>Plan regular maintenance and day-to-day troubleshooting for your IT equipment.</p>
+          <details class="entry-scope"><summary>What’s included</summary><ul><li>Scheduled preventive maintenance visits</li><li>Remote and on-site troubleshooting</li><li>Coverage for networks, devices, CCTV and servers</li><li>Asset tracking and service reporting</li></ul></details><a href="index.html?topic=AMC+%26+IT+Support#contact" aria-label="Enquire about AMC &amp; IT Support">Enquire about this service</a>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="section video-section" id="service-video" aria-labelledby="video-title">
+    <div class="wrap video-layout">
+      <div>
+        <p class="eyebrow"><span></span> Services overview</p>
+        <h2 id="video-title">What can we help you with?</h2>
+        <p>Take a 35-second tour of our five service areas. The video uses on-screen text and plays without sound.</p>
+        <details><summary>Read the video transcript</summary>
+          <ol>
+            <li>SN Tech Solutions in Ankola, Karnataka. Digital services and IT support.</li>
+            <li>Lead generation and sales. B2B prospecting, appointment setting and sales consulting.</li>
+            <li>Marketing and advertising. SEO, AEO, GEO, social media, branding, Google Ads and Meta Ads.</li>
+            <li>Custom development and IT solutions. Websites, mobile apps, CRM, ERP, AI automation and APIs.</li>
+            <li>Industry solutions for education, healthcare, retail, hospitality, manufacturing and offices.</li>
+            <li>IT infrastructure and support. CCTV, access control, networking, servers and power backup.</li>
+            <li>Get in touch. Visit sntechsolutions.in, email info@sntechsolutions.in or call +91 84311 61859.</li>
+          </ol>
+        </details>
+      </div>
+      <video controls playsinline preload="none" poster="assets/services-poster.webp" width="1280" height="720" aria-label="SN Tech Solutions services overview">
+        <source src="assets/services-overview.mp4" type="video/mp4">
+        <a href="assets/services-overview.mp4">Open the services overview video</a>
+      </source></video>
+    </div>
+  </section>
+</main>
+<footer class="footer"><div class="wrap footer-inner">
+  <a class="brand" href="index.html" aria-label="SN Tech Solutions home"><img src="assets/logo.webp" width="39" height="39" alt=""><span>SN TECH <b>SOLUTIONS</b></span></a>
+  <p>© <span id="year">2026</span> SN Tech Solutions.</p>
+  <a href="#main">Back to top</a>
+</div></footer>
+</body>
+</html>
