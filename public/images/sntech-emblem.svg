@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <linearGradient id="sn" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#06b6d4"/>
+      <stop offset="0.5" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="48" fill="#090f20"/>
+  <rect x="8" y="8" width="224" height="224" rx="42" stroke="url(#sn)" stroke-opacity="0.45" stroke-width="3"/>
+  <text x="120" y="132" text-anchor="middle" fill="url(#sn)" font-family="system-ui, sans-serif" font-size="76" font-weight="800" letter-spacing="2">SN</text>
+  <text x="120" y="178" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="14" font-weight="600" letter-spacing="3">TECH SOLUTIONS</text>
+</svg>
