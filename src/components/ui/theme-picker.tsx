@@ -1,9 +1,28 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Check, Palette } from "lucide-react";
+import { Check, Moon, Palette, Sun } from "lucide-react";
 import { findTheme, siteThemes } from "@/config/themes";
 import { useTheme } from "./theme-provider";
+
+export function ThemeModeSwitch() {
+  const { theme, toggleMode } = useTheme();
+  const dark = findTheme(theme).mode === "dark";
+  const label = dark ? "Switch to light mode" : "Switch to dark mode";
+
+  return (
+    <button
+      type="button"
+      onClick={toggleMode}
+      aria-label={label}
+      title={label}
+      className="theme-picker-trigger inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-xl border px-2.5 text-xs font-semibold"
+    >
+      {dark ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
+      <span className="hidden sm:inline">{dark ? "Light" : "Dark"}</span>
+    </button>
+  );
+}
 
 export function ThemePicker() {
   const { theme, selectTheme } = useTheme();
@@ -47,7 +66,7 @@ export function ThemePicker() {
         <span className="hidden sm:inline">Themes</span>
       </summary>
 
-      <div className="theme-picker-panel fixed right-4 top-16 z-10 w-60 max-w-[calc(100vw-2rem)] rounded-2xl border p-2 shadow-xl sm:absolute sm:right-0 sm:top-full sm:mt-2 sm:w-64">
+      <div className="theme-picker-panel fixed right-4 top-16 z-10 max-h-[calc(100dvh-5.5rem)] w-60 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-2xl border p-2 shadow-xl sm:absolute sm:right-0 sm:top-full sm:mt-2 sm:w-64">
         {(["dark", "light"] as const).map((mode) => (
           <fieldset key={mode} className="my-1 min-w-0">
             <legend className="theme-picker-legend px-2 py-1 text-xs font-semibold">

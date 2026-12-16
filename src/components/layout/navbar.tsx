@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Menu, Sparkles, X } from "lucide-react";
 import { companyConfig } from "@/config/company";
-import { ThemePicker } from "@/components/ui/theme-picker";
+import { ThemeModeSwitch, ThemePicker } from "@/components/ui/theme-picker";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
@@ -39,7 +39,7 @@ export function Navbar() {
           : "bg-transparent"
       )}
     >
-      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:px-8">
         <Link href="/#home" className="group flex items-center gap-3">
           <span className="relative h-10 w-10 overflow-hidden rounded-full ring-2 ring-cyan-400/60 shadow-md shadow-cyan-500/20 transition group-hover:scale-105">
             <Image
@@ -59,7 +59,7 @@ export function Navbar() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-1 xl:flex" aria-label="Main navigation">
           {NAV_LINKS.map((item) => (
             <Link
               key={item.href}
@@ -71,16 +71,17 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-1.5 sm:gap-2.5">
+          <ThemeModeSwitch />
           <ThemePicker />
 
           <Link
             href="/#contact"
             aria-label="Get in touch"
-            className="theme-action inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold shadow-lg transition hover:opacity-95 sm:px-4"
+            className="theme-action hidden items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold shadow-lg transition hover:opacity-95 min-[420px]:inline-flex sm:px-4"
           >
             <Sparkles className="h-3.5 w-3.5" />
-            <span className="hidden min-[380px]:inline">Get in touch</span>
+            <span>Get in touch</span>
           </Link>
 
           <button
@@ -88,7 +89,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-300/80 bg-white/70 text-slate-700 lg:hidden dark:border-slate-700/80 dark:bg-slate-900/70 dark:text-slate-200"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-300/80 bg-white/70 text-slate-700 xl:hidden dark:border-slate-700/80 dark:bg-slate-900/70 dark:text-slate-200"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -96,7 +97,7 @@ export function Navbar() {
       </div>
 
       {mobileOpen ? (
-        <div className="border-t border-slate-200/80 bg-[rgb(var(--surface)/0.95)] px-4 py-4 backdrop-blur-xl lg:hidden dark:border-slate-800/80">
+        <div className="border-t border-slate-200/80 bg-[rgb(var(--surface)/0.95)] px-4 py-4 backdrop-blur-xl xl:hidden dark:border-slate-800/80">
           <nav className="grid grid-cols-2 gap-2" aria-label="Mobile navigation">
             {NAV_LINKS.map((item) => (
               <Link

@@ -5,13 +5,23 @@ export const siteThemes = [
   { id: "dark", name: "Midnight Blue", mode: "dark" },
   { id: "deep-teal", name: "Deep Teal", mode: "dark" },
   { id: "violet-dusk", name: "Violet Dusk", mode: "dark" },
+  { id: "graphite-amber", name: "Graphite Amber", mode: "dark" },
+  { id: "forest-night", name: "Forest Night", mode: "dark" },
   { id: "light", name: "Cloud Blue", mode: "light" },
   { id: "mint", name: "Fresh Mint", mode: "light" },
   { id: "warm-sand", name: "Warm Sand", mode: "light" },
+  { id: "lavender-mist", name: "Lavender Mist", mode: "light" },
+  { id: "rose-dawn", name: "Rose Dawn", mode: "light" },
 ] as const;
 
 export type SiteTheme = (typeof siteThemes)[number];
 export type ThemeId = SiteTheme["id"];
+export type ThemeMode = SiteTheme["mode"];
+
+export const defaultThemesByMode: Record<ThemeMode, ThemeId> = {
+  dark: defaultTheme,
+  light: "light",
+};
 
 export function findTheme(id: string | null | undefined): SiteTheme {
   return siteThemes.find((theme) => theme.id === id) ?? siteThemes[0];

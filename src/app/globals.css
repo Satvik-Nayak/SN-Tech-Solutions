@@ -49,6 +49,28 @@
     --theme-highlight: 192 132 252;
   }
 
+  :is(html[data-theme="graphite-amber"], [data-theme-preview="graphite-amber"]) {
+    color-scheme: dark;
+    --bg: 19 18 17;
+    --surface: 37 33 28;
+    --text: 255 248 233;
+    --theme-start: 253 230 138;
+    --theme-mid: 253 186 116;
+    --theme-end: 251 146 60;
+    --theme-highlight: 245 158 11;
+  }
+
+  :is(html[data-theme="forest-night"], [data-theme-preview="forest-night"]) {
+    color-scheme: dark;
+    --bg: 10 25 15;
+    --surface: 21 45 28;
+    --text: 244 253 241;
+    --theme-start: 163 230 53;
+    --theme-mid: 134 239 172;
+    --theme-end: 190 242 100;
+    --theme-highlight: 132 204 22;
+  }
+
   :is(html[data-theme="mint"], [data-theme-preview="mint"]) {
     color-scheme: light;
     --bg: 236 251 245;
@@ -69,6 +91,28 @@
     --theme-mid: 146 64 14;
     --theme-end: 157 23 77;
     --theme-highlight: 217 119 6;
+  }
+
+  :is(html[data-theme="lavender-mist"], [data-theme-preview="lavender-mist"]) {
+    color-scheme: light;
+    --bg: 247 241 255;
+    --surface: 252 248 255;
+    --text: 42 25 66;
+    --theme-start: 91 33 182;
+    --theme-mid: 109 40 217;
+    --theme-end: 134 25 143;
+    --theme-highlight: 139 92 246;
+  }
+
+  :is(html[data-theme="rose-dawn"], [data-theme-preview="rose-dawn"]) {
+    color-scheme: light;
+    --bg: 255 239 244;
+    --surface: 255 249 251;
+    --text: 63 27 46;
+    --theme-start: 159 18 57;
+    --theme-mid: 190 24 93;
+    --theme-end: 157 23 77;
+    --theme-highlight: 236 72 153;
   }
 
   html {
