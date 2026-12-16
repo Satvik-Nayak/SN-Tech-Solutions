@@ -308,7 +308,7 @@ export function ContactQuoteSection({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition hover:opacity-95 disabled:opacity-60"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl theme-action px-6 py-3 text-sm font-semibold shadow-lg transition hover:opacity-95 disabled:opacity-60"
               >
                 {isSubmitting ? (
                   <>

@@ -22,10 +22,10 @@ export function Preloader() {
       animate={{ opacity: 0 }}
       transition={{ delay: 0.4, duration: 0.2 }}
       aria-hidden="true"
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#05070e]"
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[rgb(var(--bg))]"
     >
-      <div className="relative h-24 w-24 overflow-hidden rounded-full bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-600 p-[2.5px] shadow-2xl shadow-cyan-500/25">
-        <div className="relative h-full w-full overflow-hidden rounded-full bg-[#05070e]">
+      <div className="relative h-24 w-24 overflow-hidden rounded-full theme-gradient p-[2.5px] shadow-2xl shadow-cyan-500/25">
+        <div className="relative h-full w-full overflow-hidden rounded-full bg-[rgb(var(--bg))]">
           <Image
             src="/images/sntech-logo.jpg"
             alt="SN Tech Solutions"
@@ -34,7 +34,7 @@ export function Preloader() {
           />
         </div>
       </div>
-      <p className="mt-3 font-mono text-xs tracking-widest text-cyan-400">
+      <p className="mt-3 font-mono text-xs tracking-widest text-[rgb(var(--theme-start))]">
         SN TECH SOLUTIONS
       </p>
     </motion.div>
@@ -47,7 +47,7 @@ export function ScrollProgress() {
   return (
     <motion.div
       style={{ scaleX }}
-      className="fixed left-0 right-0 top-0 z-[90] h-[3px] origin-left bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600"
+      className="fixed left-0 right-0 top-0 z-[90] h-[3px] origin-left theme-gradient"
     />
   );
 }

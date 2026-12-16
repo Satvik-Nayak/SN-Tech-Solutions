@@ -115,7 +115,7 @@ export function ServicesExplorerSection({
               className={cn(
                 "rounded-full px-3.5 py-2 text-xs font-semibold transition",
                 activeCategory === "all"
-                  ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow"
+                  ? "theme-action shadow"
                   : "border border-slate-300 bg-white/70 text-slate-700 hover:border-cyan-500 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-300"
               )}
             >
@@ -129,7 +129,7 @@ export function ServicesExplorerSection({
                 className={cn(
                   "rounded-full px-3.5 py-2 text-xs font-semibold transition",
                   activeCategory === v.id
-                    ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow"
+                    ? "theme-action shadow"
                     : "border border-slate-300 bg-white/70 text-slate-700 hover:border-cyan-500 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-300"
                 )}
               >

@@ -117,7 +117,7 @@ export function AboutAndFounderSection() {
             className="glass-card grid items-center gap-8 rounded-3xl p-7 sm:p-10 lg:grid-cols-12"
           >
             <div className="lg:col-span-4">
-              <div className="animate-gradient-x relative mx-auto max-w-[280px] rounded-3xl bg-gradient-to-tr from-cyan-400 via-blue-500 to-purple-600 bg-[length:200%_200%] p-[2px] shadow-2xl">
+              <div className="animate-gradient-x relative mx-auto max-w-[280px] rounded-3xl theme-gradient bg-[length:200%_200%] p-[2px] shadow-2xl">
                 <div className="relative aspect-square overflow-hidden rounded-[22px] bg-[#070b18]">
                   <Image
                     src={companyConfig.founder.imagePath}
@@ -146,7 +146,7 @@ export function AboutAndFounderSection() {
                   href={companyConfig.founder.portfolioUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-blue-500/20 transition hover:opacity-95"
+                  className="inline-flex items-center gap-2 rounded-xl theme-action px-4 py-2 text-xs font-semibold shadow-md transition hover:opacity-95"
                 >
                   <ExternalLink className="h-4 w-4" />
                   Founder Portfolio

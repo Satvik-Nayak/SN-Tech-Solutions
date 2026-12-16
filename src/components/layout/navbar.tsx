@@ -3,9 +3,9 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, Moon, Sparkles, Sun, X } from "lucide-react";
+import { Menu, Sparkles, X } from "lucide-react";
 import { companyConfig } from "@/config/company";
-import { useTheme } from "@/components/ui/theme-provider";
+import { ThemePicker } from "@/components/ui/theme-picker";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
@@ -20,7 +20,6 @@ const NAV_LINKS = [
 ];
 
 export function Navbar() {
-  const { theme, toggleTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -36,7 +35,7 @@ export function Navbar() {
       className={cn(
         "fixed left-0 right-0 top-0 z-50 transition-all duration-300",
         scrolled
-          ? "border-b border-slate-200/80 bg-white/80 backdrop-blur-xl dark:border-slate-800/80 dark:bg-[#05070e]/85"
+          ? "border-b border-slate-200/80 bg-[rgb(var(--surface)/0.88)] backdrop-blur-xl dark:border-slate-800/80"
           : "bg-transparent"
       )}
     >
@@ -73,25 +72,15 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label="Toggle dark and light mode"
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-300/80 bg-white/70 text-slate-700 transition hover:border-cyan-500 dark:border-slate-700/80 dark:bg-slate-900/70 dark:text-slate-200"
-          >
-            {theme === "dark" ? (
-              <Sun className="h-4 w-4 text-amber-400" />
-            ) : (
-              <Moon className="h-4 w-4 text-slate-700" />
-            )}
-          </button>
+          <ThemePicker />
 
           <Link
             href="/#contact"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600 px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-blue-500/20 transition hover:opacity-95"
+            aria-label="Get in touch"
+            className="theme-action inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold shadow-lg transition hover:opacity-95 sm:px-4"
           >
             <Sparkles className="h-3.5 w-3.5" />
-            <span>Get in touch</span>
+            <span className="hidden min-[380px]:inline">Get in touch</span>
           </Link>
 
           <button
@@ -107,7 +96,7 @@ export function Navbar() {
       </div>
 
       {mobileOpen ? (
-        <div className="border-t border-slate-200/80 bg-white/95 px-4 py-4 backdrop-blur-xl lg:hidden dark:border-slate-800/80 dark:bg-[#05070e]/95">
+        <div className="border-t border-slate-200/80 bg-[rgb(var(--surface)/0.95)] px-4 py-4 backdrop-blur-xl lg:hidden dark:border-slate-800/80">
           <nav className="grid grid-cols-2 gap-2" aria-label="Mobile navigation">
             {NAV_LINKS.map((item) => (
               <Link

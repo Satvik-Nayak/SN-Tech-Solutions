@@ -62,8 +62,8 @@ export function HeroSection() {
       className="relative flex min-h-screen items-center overflow-hidden pb-16 pt-24"
     >
       <div className="pointer-events-none absolute inset-0 bg-tech-grid" />
-      <div className="pointer-events-none absolute -left-32 top-16 h-96 w-96 rounded-full bg-cyan-500/20 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-24 bottom-10 h-[28rem] w-[28rem] rounded-full bg-purple-600/20 blur-[130px]" />
+      <div className="pointer-events-none absolute -left-32 top-16 h-96 w-96 rounded-full bg-[rgb(var(--theme-highlight)/0.2)] blur-[120px]" />
+      <div className="pointer-events-none absolute -right-24 bottom-10 h-[28rem] w-[28rem] rounded-full bg-[rgb(var(--theme-end)/0.2)] blur-[130px]" />
       <ParticleField />
 
       <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
@@ -98,7 +98,7 @@ export function HeroSection() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               href="/#services"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/25 transition hover:-translate-y-0.5 hover:opacity-95"
+              className="inline-flex items-center gap-2 rounded-xl theme-action px-5 py-3 text-sm font-semibold shadow-lg transition hover:-translate-y-0.5 hover:opacity-95"
             >
               <span>Explore 60 Services</span>
               <ArrowRight className="h-4 w-4" />
@@ -140,7 +140,7 @@ export function HeroSection() {
           className="lg:col-span-5"
         >
           <div className="relative">
-            <div className="animate-gradient-x absolute -inset-1 rounded-[28px] bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-[length:200%_200%] opacity-55 blur-lg" />
+            <div className="animate-gradient-x absolute -inset-1 rounded-[28px] theme-gradient bg-[length:200%_200%] opacity-55 blur-lg" />
             <div className="glass-card relative rounded-[26px] p-5 shadow-2xl">
               <div className="mb-4 grid grid-cols-6 gap-1.5">
                 <button

@@ -44,7 +44,7 @@ export function InternshipsSection({
               <button
                 type="button"
                 onClick={onEnquireInternship}
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition hover:opacity-95"
+                className="inline-flex items-center gap-2 rounded-xl theme-action px-5 py-3 text-sm font-semibold shadow-lg transition hover:opacity-95"
               >
                 <span>Enquire about internships</span>
                 <ArrowRight className="h-4 w-4" />

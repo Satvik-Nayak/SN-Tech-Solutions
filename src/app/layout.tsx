@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { companyConfig } from "@/config/company";
+import { defaultTheme, themeBootstrap } from "@/config/themes";
 import { ThemeProvider } from "@/components/ui/theme-provider";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -73,9 +74,11 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} dark`}
+      data-theme={defaultTheme}
       suppressHydrationWarning
     >
-      <body className="min-h-screen bg-[#f8fafc] text-slate-900 transition-colors duration-300 dark:bg-[#05070e] dark:text-slate-100">
+      <body className="min-h-screen transition-colors duration-300">
+        <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
