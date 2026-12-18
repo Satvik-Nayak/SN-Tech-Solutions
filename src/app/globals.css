@@ -18,13 +18,13 @@
   .dark,
   [data-theme-preview="dark"] {
     color-scheme: dark;
-    --bg: 10 10 9;
-    --surface: 24 24 20;
-    --text: 243 242 236;
-    --theme-start: 210 242 75;
-    --theme-mid: 220 241 135;
-    --theme-end: 195 227 73;
-    --theme-highlight: 210 242 75;
+    --bg: 8 9 11;
+    --surface: 19 24 30;
+    --text: 239 245 249;
+    --theme-start: 114 184 255;
+    --theme-mid: 118 230 162;
+    --theme-end: 77 199 151;
+    --theme-highlight: 99 206 163;
   }
 
   :is(html[data-theme="deep-teal"], [data-theme-preview="deep-teal"]) {
@@ -262,4 +262,13 @@ html:is([data-theme="dark"], [data-theme="forest-night"]) :is([class~="dark:bord
   .sn-hero-grid { grid-template-columns: minmax(0, 1fr); }
   .sn-hero-copy h1 { font-size: clamp(3.15rem, 10.5vw, 5.3rem); }
   .sn-hero-panel { width: min(100%, 35rem); }
+}
+
+/* The default palette pairs blue actions with green editorial accents. */
+html[data-theme="dark"] .sn-hero-copy h1 em,
+html[data-theme="dark"] .sn-panel-link { color: rgb(var(--theme-mid)); }
+html[data-theme="dark"] .sn-kicker::before { background: rgb(var(--theme-mid)); }
+html[data-theme="dark"] .sn-capabilities button[aria-pressed="true"] {
+  color: rgb(var(--theme-mid));
+  border-color: rgb(var(--theme-mid));
 }

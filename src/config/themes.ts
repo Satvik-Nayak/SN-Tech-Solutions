@@ -2,7 +2,7 @@ export const themeStorageKey = "sntech-theme";
 export const defaultTheme = "dark";
 
 export const siteThemes = [
-  { id: "dark", name: "Black & Lime", mode: "dark" },
+  { id: "dark", name: "Black, Blue & Green", mode: "dark" },
   { id: "deep-teal", name: "Deep Teal", mode: "dark" },
   { id: "violet-dusk", name: "Violet Dusk", mode: "dark" },
   { id: "graphite-amber", name: "Graphite Amber", mode: "dark" },
