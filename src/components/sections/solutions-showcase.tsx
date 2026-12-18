@@ -62,15 +62,15 @@ const VISUAL_SOLUTIONS = [
 export function SolutionsShowcaseSection() {
   return (
     <>
-      <section id="solutions" className="relative py-24">
+      <section id="solutions" className="sn-section sn-section-alt">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="02 / Visual Capabilities"
-            title="Integrated Digital & Physical Infrastructure"
-            description="From search visibility and custom AI software to campus networking, CCTV surveillance, and hardware support."
+            eyebrow="Solutions"
+            title="Software, networks and security"
+            description="See how we can help with business software, online visibility, CCTV, office networks and hardware."
           />
 
-          <div className="grid gap-7 lg:grid-cols-2">
+          <div className="sn-solutions-grid">
             {VISUAL_SOLUTIONS.map((sol, idx) => (
               <motion.article
                 key={sol.title}
@@ -78,7 +78,7 @@ export function SolutionsShowcaseSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.45, delay: idx * 0.05 }}
-                className="glass-card group overflow-hidden rounded-3xl transition hover:-translate-y-1 hover:border-cyan-500/40"
+                className="glass-card group overflow-hidden rounded-3xl transition-colors sn-border-hover"
               >
                 <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#05070e]">
                   <Image
@@ -105,7 +105,7 @@ export function SolutionsShowcaseSection() {
                         key={item}
                         className="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-400"
                       >
-                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cyan-500" />
+                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 sn-accent" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -117,15 +117,15 @@ export function SolutionsShowcaseSection() {
         </div>
       </section>
 
-      <section id="process" className="relative py-20">
+      <section id="process" className="sn-section sn-section-base">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="03 / How We Work"
-            title="Guided by Real Workflows, Not Assumptions"
-            description="Every solution starts with who uses the system, what is already in place, and where work slows down."
+            eyebrow="Project process"
+            title="How we work with you"
+            description="We start by asking who uses the system, what is already in place, and where work slows down."
           />
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="sn-process-list">
             {companyConfig.processSteps.map((step, idx) => (
               <motion.div
                 key={step.step}
@@ -133,9 +133,9 @@ export function SolutionsShowcaseSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.4, delay: idx * 0.06 }}
-                className="glass-card rounded-2xl p-6"
+                className="sn-process-step"
               >
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500/20 to-purple-500/20 font-mono text-sm font-bold text-cyan-500 ring-1 ring-cyan-500/30">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl sn-accent-surface font-mono text-sm font-bold sn-accent ring-1 ring-[rgb(var(--theme-start)/0.3)]">
                   {step.step}
                 </span>
                 <h3 className="mt-4 font-display text-lg font-bold">{step.title}</h3>

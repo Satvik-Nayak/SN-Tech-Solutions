@@ -126,12 +126,12 @@ export function ContactQuoteSection({
 
   return (
     <>
-      <section id="contact" className="relative py-24">
+      <section id="contact" className="sn-section sn-section-alt">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="07 / Contact Us"
-            title="Let's talk about what you need."
-            description="Call, message us on WhatsApp, or email us about a new project, IT support request, or engineering internship enquiry."
+            eyebrow="Contact"
+            title="Request a quote or support"
+            description="Tell us what you need, where it’s needed, and any deadlines you have. You can also call or reach us on WhatsApp."
           />
 
           <div className="grid gap-8 lg:grid-cols-12">
@@ -141,9 +141,9 @@ export function ContactQuoteSection({
                 <div className="mt-1.5 flex items-center justify-between gap-2">
                   <a
                     href={`mailto:${companyConfig.email}`}
-                    className="flex items-center gap-2 text-sm font-semibold hover:text-cyan-500"
+                    className="flex items-center gap-2 text-sm font-semibold sn-accent-hover"
                   >
-                    <Mail className="h-4 w-4 text-cyan-500" />
+                    <Mail className="h-4 w-4 sn-accent" />
                     {companyConfig.email}
                   </a>
                   <button
@@ -160,12 +160,12 @@ export function ContactQuoteSection({
               <div className="glass-card rounded-2xl p-5">
                 <p className="font-mono text-xs text-slate-500 dark:text-slate-400">Phone Lines</p>
                 <div className="mt-1.5 space-y-1 text-sm font-semibold">
-                  <a href={`tel:${companyConfig.phone.replace(/\s+/g, "")}`} className="flex items-center gap-2 hover:text-cyan-500">
-                    <Phone className="h-4 w-4 text-cyan-500" />
+                  <a href={`tel:${companyConfig.phone.replace(/\s+/g, "")}`} className="flex items-center gap-2 sn-accent-hover">
+                    <Phone className="h-4 w-4 sn-accent" />
                     {companyConfig.phone}
                   </a>
-                  <a href={`tel:${companyConfig.alternatePhone.replace(/\s+/g, "")}`} className="flex items-center gap-2 hover:text-cyan-500">
-                    <Phone className="h-4 w-4 text-purple-400" />
+                  <a href={`tel:${companyConfig.alternatePhone.replace(/\s+/g, "")}`} className="flex items-center gap-2 sn-accent-hover">
+                    <Phone className="h-4 w-4 sn-secondary-accent" />
                     {companyConfig.alternatePhone} (Alternate)
                   </a>
                 </div>
@@ -174,11 +174,11 @@ export function ContactQuoteSection({
               <div className="glass-card rounded-2xl p-5">
                 <p className="font-mono text-xs text-slate-500 dark:text-slate-400">Location</p>
                 <p className="mt-1.5 flex items-start gap-2 text-sm font-semibold">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-cyan-500" />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 sn-accent" />
                   <span>{companyConfig.headquarters}</span>
                 </p>
                 <p className="mt-1 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                  <Globe className="h-3.5 w-3.5 text-cyan-500" />
+                  <Globe className="h-3.5 w-3.5 sn-accent" />
                   Serving clients across {companyConfig.serviceCoverage}
                 </p>
               </div>
@@ -332,7 +332,7 @@ export function ContactQuoteSection({
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with SN Tech Solutions on WhatsApp"
-        className="fixed bottom-6 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-emerald-500 px-4 py-3 text-xs font-bold text-white shadow-xl shadow-emerald-500/30 transition hover:-translate-y-0.5 hover:bg-emerald-600"
+        className="fixed bottom-6 right-5 z-40 inline-flex items-center gap-2 sn-whatsapp px-4 py-3 text-xs font-bold transition hover:-translate-y-0.5"
       >
         <MessageCircle className="h-4 w-4" />
         <span className="hidden sm:inline">WhatsApp Us</span>

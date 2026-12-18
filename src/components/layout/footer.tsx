@@ -8,9 +8,9 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-slate-200/80 bg-[rgb(var(--surface))] dark:border-slate-800/80">
+    <footer className="sn-footer">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-3">
+        <div className="sn-footer-grid">
           <div>
             <div className="flex items-center gap-3">
               <span className="relative h-11 w-11 overflow-hidden rounded-full ring-2 ring-cyan-400/60">
@@ -28,7 +28,7 @@ export function Footer() {
                 </p>
               </div>
             </div>
-            <p className="mt-4 font-mono text-xs text-cyan-600 dark:text-cyan-400">
+            <p className="mt-4 font-mono text-xs sn-accent ">
               &ldquo;{companyConfig.tagline}&rdquo;
             </p>
             <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
@@ -37,7 +37,7 @@ export function Footer() {
                 href={companyConfig.founder.portfolioUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-cyan-600 hover:underline dark:text-cyan-400"
+                className="font-semibold sn-accent hover:underline "
               >
                 {companyConfig.founder.name}
               </a>
@@ -49,23 +49,23 @@ export function Footer() {
               Solutions &amp; Links
             </h3>
             <ul className="mt-4 grid grid-cols-2 gap-2 text-sm text-slate-600 dark:text-slate-300">
-              <li><Link href="/#services" className="hover:text-cyan-500">All Services</Link></li>
-              <li><Link href="/#solutions" className="hover:text-cyan-500">Verticals</Link></li>
-              <li><Link href="/#internships" className="hover:text-cyan-500">Internships</Link></li>
-              <li><Link href="/#about" className="hover:text-cyan-500">About Company</Link></li>
-              <li><Link href="/#founder" className="hover:text-cyan-500">Leadership</Link></li>
+              <li><Link href="/#services" className="sn-accent-hover">All Services</Link></li>
+              <li><Link href="/#solutions" className="sn-accent-hover">Verticals</Link></li>
+              <li><Link href="/#internships" className="sn-accent-hover">Internships</Link></li>
+              <li><Link href="/#about" className="sn-accent-hover">About Company</Link></li>
+              <li><Link href="/#founder" className="sn-accent-hover">Leadership</Link></li>
               <li>
                 <a
                   href={companyConfig.founder.portfolioUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-cyan-500"
+                  className="sn-accent-hover"
                 >
                   Founder Portfolio
                 </a>
               </li>
-              <li><Link href="/#faq" className="hover:text-cyan-500">FAQ</Link></li>
-              <li><Link href="/#contact" className="hover:text-cyan-500">Request Quote</Link></li>
+              <li><Link href="/#faq" className="sn-accent-hover">FAQ</Link></li>
+              <li><Link href="/#contact" className="sn-accent-hover">Request Quote</Link></li>
             </ul>
           </div>
 
@@ -75,28 +75,28 @@ export function Footer() {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
               <li className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-cyan-500" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 sn-accent" />
                 <span>{companyConfig.headquarters}</span>
               </li>
               <li className="flex items-center gap-2">
-                <Mail className="h-4 w-4 shrink-0 text-cyan-500" />
-                <a href={`mailto:${companyConfig.email}`} className="hover:text-cyan-500">
+                <Mail className="h-4 w-4 shrink-0 sn-accent" />
+                <a href={`mailto:${companyConfig.email}`} className="sn-accent-hover">
                   {companyConfig.email}
                 </a>
               </li>
               <li className="flex items-center gap-2">
-                <Phone className="h-4 w-4 shrink-0 text-cyan-500" />
+                <Phone className="h-4 w-4 shrink-0 sn-accent" />
                 <span>
                   {companyConfig.phone} / {companyConfig.alternatePhone}
                 </span>
               </li>
               <li className="flex items-center gap-2">
-                <Globe className="h-4 w-4 shrink-0 text-cyan-500" />
+                <Globe className="h-4 w-4 shrink-0 sn-accent" />
                 <a
                   href={companyConfig.website}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-cyan-500"
+                  className="sn-accent-hover"
                 >
                   www.sntechsolutions.in
                 </a>

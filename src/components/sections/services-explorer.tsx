@@ -66,12 +66,12 @@ export function ServicesExplorerSection({
   }, []);
 
   return (
-    <section id="services" className="relative py-24">
+    <section id="services" className="sn-section sn-section-base">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="01 / What We Do"
-          title="Complete Service Catalogue (60 Offerings)"
-          description="Promote your business online, generate B2B leads, build custom software & AI agents, or set up CCTV, networking, and IT support."
+          eyebrow="Service catalogue"
+          title="Find the service you need"
+          description="Browse software, marketing, CCTV, networking and IT support. Search for a specific service or choose a category."
         />
 
         {/* 5 Core Divisions Overview Cards */}
@@ -88,17 +88,17 @@ export function ServicesExplorerSection({
                   setShowAllInAllMode(true);
                 }}
                 className={cn(
-                  "glass-card flex flex-col items-start rounded-2xl p-5 text-left transition hover:-translate-y-1",
+                  "glass-card flex flex-col items-start rounded-2xl p-5 text-left transition-colors",
                   active
                     ? "border-cyan-500 ring-1 ring-cyan-500/40"
-                    : "hover:border-cyan-500/40"
+                    : "sn-border-hover"
                 )}
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500/20 to-purple-500/20 text-cyan-500">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl sn-accent-surface sn-accent">
                   <Icon className="h-5 w-5" />
                 </span>
                 <h3 className="mt-3 font-display text-sm font-bold">{v.title}</h3>
-                <p className="mt-1 font-mono text-[11px] text-cyan-600 dark:text-cyan-400">
+                <p className="mt-1 font-mono text-[11px] sn-accent ">
                   {counts[v.id]} services
                 </p>
               </button>
@@ -164,13 +164,13 @@ export function ServicesExplorerSection({
                 setQuery("");
                 setActiveCategory("all");
               }}
-              className="font-semibold text-cyan-500 underline"
+              className="font-semibold sn-accent underline"
             >
               Clear filters
             </button>
           </div>
         ) : (
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="sn-catalogue-grid">
             {displayedServices.map((srv, idx) => (
               <motion.article
                 key={srv.id}
@@ -178,7 +178,7 @@ export function ServicesExplorerSection({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.1 }}
                 transition={{ duration: 0.3, delay: (idx % 6) * 0.03 }}
-                className="glass-card flex flex-col rounded-2xl p-6 transition hover:-translate-y-1 hover:border-cyan-500/40"
+                className="glass-card flex flex-col rounded-2xl p-6 transition-colors sn-border-hover"
               >
                 <Badge variant="cyan" className="w-fit text-[10px]">
                   {srv.categoryLabel}
@@ -191,7 +191,7 @@ export function ServicesExplorerSection({
                 <details className="group mt-4 rounded-xl border border-slate-200/70 bg-white/60 px-3.5 py-2.5 dark:border-slate-800 dark:bg-slate-900/50">
                   <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-200">
                     <span>What&apos;s included</span>
-                    <ChevronDown className="h-3.5 w-3.5 text-cyan-500 transition-transform group-open:rotate-180" />
+                    <ChevronDown className="h-3.5 w-3.5 sn-accent transition-transform group-open:rotate-180" />
                   </summary>
                   <ul className="mt-2.5 space-y-1.5 border-t border-slate-200/70 pt-2.5 dark:border-slate-800">
                     {srv.included.map((inc) => (
@@ -199,7 +199,7 @@ export function ServicesExplorerSection({
                         key={inc}
                         className="flex items-start gap-2 text-[11px] text-slate-600 dark:text-slate-400"
                       >
-                        <Check className="mt-0.5 h-3 w-3 shrink-0 text-cyan-500" />
+                        <Check className="mt-0.5 h-3 w-3 shrink-0 sn-accent" />
                         <span>{inc}</span>
                       </li>
                     ))}
@@ -210,7 +210,7 @@ export function ServicesExplorerSection({
                   <button
                     type="button"
                     onClick={() => onSelectServiceQuote(srv.title)}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-600 transition hover:underline dark:text-cyan-400"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold sn-accent transition hover:underline "
                   >
                     <span>Enquire about this service</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -226,7 +226,7 @@ export function ServicesExplorerSection({
             <button
               type="button"
               onClick={() => setShowAllInAllMode((prev) => !prev)}
-              className="inline-flex items-center gap-2 rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-6 py-3 text-sm font-semibold text-cyan-600 transition hover:bg-cyan-500/20 dark:text-cyan-300"
+              className="inline-flex items-center gap-2 rounded-xl border sn-accent-border sn-accent-surface px-6 py-3 text-sm font-semibold sn-accent transition sn-accent-surface "
             >
               {showAllInAllMode
                 ? "Show compact preview (9 services)"

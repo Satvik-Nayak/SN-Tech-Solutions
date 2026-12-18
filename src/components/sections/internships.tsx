@@ -17,17 +17,16 @@ export function InternshipsSection({
   const { internships } = companyConfig;
 
   return (
-    <section id="internships" className="relative py-24">
+    <section id="internships" className="sn-section sn-section-alt">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="glass-card relative overflow-hidden rounded-3xl p-7 sm:p-10 lg:p-12">
-          <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-purple-500/15 blur-3xl" />
 
           <div className="grid gap-10 lg:grid-cols-12">
             {/* Left Info */}
             <div className="lg:col-span-5">
               <SectionHeading
-                eyebrow={internships.eyebrow}
-                title={internships.title}
+                eyebrow="Student programmes"
+                title="Engineering internships"
                 description={internships.description}
                 className="mb-6"
               />
@@ -73,7 +72,7 @@ export function InternshipsSection({
                       <span>{item.title}</span>
                       <ChevronDown
                         className={cn(
-                          "h-4 w-4 shrink-0 text-cyan-500 transition-transform",
+                          "h-4 w-4 shrink-0 sn-accent transition-transform",
                           isOpen ? "rotate-180" : ""
                         )}
                       />

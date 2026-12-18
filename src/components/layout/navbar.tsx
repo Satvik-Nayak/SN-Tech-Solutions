@@ -33,10 +33,10 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed left-0 right-0 top-0 z-50 transition-all duration-300",
+        "sn-navbar fixed left-0 right-0 top-0 z-50 transition-colors duration-300",
         scrolled
-          ? "border-b border-slate-200/80 bg-[rgb(var(--surface)/0.88)] backdrop-blur-xl dark:border-slate-800/80"
-          : "bg-transparent"
+          ? "sn-navbar-compact"
+          : "sn-navbar-top"
       )}
     >
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:px-8">
@@ -53,7 +53,7 @@ export function Navbar() {
             <span className="font-display text-sm font-bold leading-none">
               {companyConfig.name}
             </span>
-            <span className="mt-1 font-mono text-[10px] tracking-widest text-cyan-500">
+            <span className="mt-1 font-mono text-[10px] tracking-widest sn-accent">
               SALES · SERVICE · SUPPORT
             </span>
           </span>
