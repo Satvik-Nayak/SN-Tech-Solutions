@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, Sparkles, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { companyConfig } from "@/config/company";
 import { ThemeModeSwitch, ThemePicker } from "@/components/ui/theme-picker";
 import { cn } from "@/lib/utils";
@@ -41,7 +41,7 @@ export function Navbar() {
     >
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:px-8">
         <Link href="/#home" className="group flex items-center gap-3">
-          <span className="relative h-10 w-10 overflow-hidden rounded-full ring-2 ring-cyan-400/60 shadow-md shadow-cyan-500/20 transition group-hover:scale-105">
+          <span className="relative h-10 w-10 overflow-hidden rounded-full ring-1 ring-[rgb(var(--text)/0.2)] transition group-hover:scale-105">
             <Image
               src={companyConfig.emblemPath}
               alt="SN Tech Solutions logo"
@@ -80,7 +80,6 @@ export function Navbar() {
             aria-label="Get in touch"
             className="theme-action hidden items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold shadow-lg transition hover:opacity-95 min-[420px]:inline-flex sm:px-4"
           >
-            <Sparkles className="h-3.5 w-3.5" />
             <span>Get in touch</span>
           </Link>
 

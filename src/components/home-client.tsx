@@ -11,8 +11,6 @@ import { AboutAndFounderSection } from "@/components/sections/about-and-founder"
 import { ContactQuoteSection } from "@/components/sections/contact-quote";
 import {
   BackToTop,
-  CursorGlow,
-  Preloader,
   ScrollProgress,
 } from "@/components/ui/motion-effects";
 
@@ -27,9 +25,7 @@ export function HomeClient() {
 
   return (
     <>
-      <Preloader />
       <ScrollProgress />
-      <CursorGlow />
       <Navbar />
       <main>
         <HeroSection />

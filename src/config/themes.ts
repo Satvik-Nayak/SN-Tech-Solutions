@@ -2,12 +2,12 @@ export const themeStorageKey = "sntech-theme";
 export const defaultTheme = "dark";
 
 export const siteThemes = [
-  { id: "dark", name: "Midnight Blue", mode: "dark" },
+  { id: "dark", name: "Black & Lime", mode: "dark" },
   { id: "deep-teal", name: "Deep Teal", mode: "dark" },
   { id: "violet-dusk", name: "Violet Dusk", mode: "dark" },
   { id: "graphite-amber", name: "Graphite Amber", mode: "dark" },
-  { id: "forest-night", name: "Forest Night", mode: "dark" },
-  { id: "light", name: "Cloud Blue", mode: "light" },
+  { id: "forest-night", name: "Olive & Lime", mode: "dark" },
+  { id: "light", name: "Warm Paper", mode: "light" },
   { id: "mint", name: "Fresh Mint", mode: "light" },
   { id: "warm-sand", name: "Warm Sand", mode: "light" },
   { id: "lavender-mist", name: "Lavender Mist", mode: "light" },
