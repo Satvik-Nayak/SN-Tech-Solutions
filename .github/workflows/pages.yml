@@ -23,10 +23,13 @@ jobs:
           NEXT_PUBLIC_GITHUB_PAGES: "1"
           NEXT_PUBLIC_SITE_URL: https://sntechsolutions.in
         run: |
-          rm -r src/app/api src/app/opengraph-image.tsx
+          rm -r src/app/api
           npm run build
           test -s out/index.html
-          test -s out/images/sntech-banner.jpg
+          test -s out/images/sntech-social-preview.jpg
+          grep -q 'property="og:image"' out/index.html
+          grep -q 'name="twitter:image"' out/index.html
+          grep -q 'https://sntechsolutions.in/images/sntech-social-preview.jpg' out/index.html
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with:

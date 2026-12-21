@@ -11,6 +11,16 @@ const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mon
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://sntechsolutions.in";
 
+const socialTitle = "SN Tech Solutions | Sales, Service & Support";
+const socialDescription = "Website & app development, digital marketing, CCTV, networking, computers and AMC support. Based in Ankola, Karnataka | Serving India.";
+const socialImage = {
+  url: new URL("/images/sntech-social-preview.jpg", siteUrl).href,
+  width: 1024,
+  height: 512,
+  type: "image/jpeg",
+  alt: "SN Tech Solutions — Your IT Solution Partner. Sales, Service & Support.",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
@@ -33,17 +43,16 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: siteUrl,
-    title: `${companyConfig.name} | Smart Technology Solutions`,
-    description: companyConfig.description,
-    ...(process.env.NEXT_PUBLIC_GITHUB_PAGES === "1" && {
-      images: [companyConfig.bannerPath],
-    }),
+    title: socialTitle,
+    description: socialDescription,
+    images: [socialImage],
     siteName: companyConfig.name,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${companyConfig.name} | ${companyConfig.tagline}`,
-    description: companyConfig.description,
+    title: socialTitle,
+    description: socialDescription,
+    images: [{ url: socialImage.url, alt: socialImage.alt }],
   },
   robots: { index: true, follow: true },
 };
