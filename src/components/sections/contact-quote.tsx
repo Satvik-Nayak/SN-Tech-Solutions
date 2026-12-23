@@ -129,19 +129,19 @@ export function ContactQuoteSection({
       <section id="contact" className="sn-section sn-section-alt">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="Contact"
+            eyebrow=""
             title="Request a quote or support"
-            description="Tell us what you need, where it’s needed, and any deadlines you have. You can also call or reach us on WhatsApp."
+            description="Tell us what you need, your location and any deadlines."
           />
 
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-5">
-              <div className="glass-card rounded-2xl p-5">
+              <div className="sn-contact-info">
                 <p className="font-mono text-xs text-slate-500 dark:text-slate-400">Business Email</p>
                 <div className="mt-1.5 flex items-center justify-between gap-2">
                   <a
                     href={`mailto:${companyConfig.email}`}
-                    className="flex items-center gap-2 text-sm font-semibold sn-accent-hover"
+                    className="flex min-w-0 items-center gap-2 break-all text-sm font-semibold sn-accent-hover"
                   >
                     <Mail className="h-4 w-4 sn-accent" />
                     {companyConfig.email}
@@ -186,7 +186,7 @@ export function ContactQuoteSection({
 
             <form
               onSubmit={handleSubmit(onSubmit)}
-              className="glass-card space-y-4 rounded-3xl p-7 sm:p-8 lg:col-span-7"
+              className="sn-contact-form glass-card space-y-4 p-4 sm:p-7 lg:col-span-7 min-w-0"
               noValidate
             >
               <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" {...register("website")} />

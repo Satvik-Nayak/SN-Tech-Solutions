@@ -22,9 +22,9 @@ export function SectionHeading({
         className
       )}
     >
-      <span className="sn-section-kicker">
+      {eyebrow ? <span className="sn-section-kicker">
         {eyebrow}
-      </span>
+      </span> : null}
       <h2 className="sn-section-title">
         {title}
       </h2>
