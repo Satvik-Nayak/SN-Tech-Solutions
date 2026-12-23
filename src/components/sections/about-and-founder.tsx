@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import {
   Building2,
   ChevronDown,
@@ -16,7 +15,6 @@ import {
 } from "lucide-react";
 import { companyConfig } from "@/config/company";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
 export function AboutAndFounderSection() {
@@ -27,25 +25,14 @@ export function AboutAndFounderSection() {
       <section id="about" className="sn-section sn-section-base">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="About SN Tech Solutions"
-            title="Based in Ankola"
-            description="Working with businesses, educational institutions, and individuals across Uttara Kannada and India."
+            eyebrow=""
+            title="About SN Tech Solutions"
           />
 
-          <div className="glass-card space-y-8 rounded-3xl p-7 sm:p-10">
-            {/* Official Wide Banner (object-contain prevents any edge cropping) */}
-            <div className="relative aspect-[2/1] w-full overflow-hidden rounded-2xl border border-slate-200/80 sn-image-backdrop dark:border-slate-700/80">
-              <Image
-                src={companyConfig.bannerPath}
-                alt="SN Tech Solutions — Your IT Solution Partner banner"
-                fill
-                className="object-contain"
-              />
-            </div>
-
+          <div className="sn-about-layout space-y-8">
             <div className="grid items-center gap-8 lg:grid-cols-12">
               <div className="lg:col-span-4">
-                <div className="mx-auto max-w-[230px] overflow-hidden rounded-full border-2 sn-accent-border bg-white p-1.5 shadow-xl">
+                <div className="mx-auto max-w-[230px] overflow-hidden rounded-full bg-white p-1.5">
                   <div className="relative aspect-square overflow-hidden rounded-full">
                     <Image
                       src={companyConfig.emblemPath}
@@ -58,14 +45,7 @@ export function AboutAndFounderSection() {
               </div>
 
               <div className="lg:col-span-8">
-              <div className="mb-4 flex flex-wrap gap-2">
-                <Badge variant="cyan">Founded {companyConfig.founded}</Badge>
-                <Badge variant="purple">{companyConfig.businessType}</Badge>
-                <Badge variant="outline">{companyConfig.industry}</Badge>
-              </div>
-              <h3 className="font-display text-2xl font-bold sm:text-3xl">
-                {companyConfig.name}
-              </h3>
+              <p className="mb-4 text-sm sn-accent">{companyConfig.businessType} · Est. {companyConfig.founded}</p>
 
               <div className="mt-4 space-y-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
                 {companyConfig.aboutParagraphs.map((p, idx) => (
@@ -104,17 +84,11 @@ export function AboutAndFounderSection() {
       <section id="founder" className="sn-section sn-section-alt">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="Founder"
-            title="The person behind SN Tech"
+            eyebrow=""
+            title="Founder"
           />
 
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5 }}
-            className="glass-card grid items-center gap-8 rounded-3xl p-7 sm:p-10 lg:grid-cols-12"
-          >
+          <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <div className="relative mx-auto max-w-[280px] rounded-3xl sn-secondary-border border p-[2px]">
                 <div className="relative aspect-square overflow-hidden rounded-[22px] sn-image-backdrop">
@@ -129,7 +103,7 @@ export function AboutAndFounderSection() {
             </div>
 
             <div className="lg:col-span-8">
-              <Badge variant="cyan">{companyConfig.founder.role}</Badge>
+              <p className="sn-accent text-sm">{companyConfig.founder.role}</p>
               <h3 className="mt-3 font-display text-3xl font-bold">
                 {companyConfig.founder.name}
               </h3>
@@ -179,14 +153,14 @@ export function AboutAndFounderSection() {
                 </a>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       <section id="faq" className="sn-section sn-section-base">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="Customer questions"
+            eyebrow=""
             title="Frequently Asked Questions"
             align="center"
           />
@@ -195,7 +169,7 @@ export function AboutAndFounderSection() {
             {companyConfig.faqs.map((faq, idx) => {
               const isOpen = openFaq === idx;
               return (
-                <div key={faq.question} className="glass-card overflow-hidden rounded-2xl">
+                <div key={faq.question} className="sn-accordion overflow-hidden">
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? null : idx)}

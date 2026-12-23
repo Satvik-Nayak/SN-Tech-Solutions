@@ -9,14 +9,10 @@ import { ThemeModeSwitch, ThemePicker } from "@/components/ui/theme-picker";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
-  { label: "Home", href: "/#home" },
   { label: "Services", href: "/#services" },
   { label: "Solutions", href: "/#solutions" },
   { label: "Internships", href: "/#internships" },
   { label: "About", href: "/#about" },
-  { label: "Founder", href: "/#founder" },
-  { label: "FAQ", href: "/#faq" },
-  { label: "Contact", href: "/#contact" },
 ];
 
 export function Navbar() {
@@ -40,8 +36,8 @@ export function Navbar() {
       )}
     >
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:px-8">
-        <Link href="/#home" className="group flex items-center gap-3">
-          <span className="relative h-10 w-10 overflow-hidden rounded-full ring-1 ring-[rgb(var(--text)/0.2)] transition group-hover:scale-105">
+        <Link href="/#home" className="group flex min-w-0 items-center gap-2.5">
+          <span className="relative shrink-0 h-10 w-10 overflow-hidden rounded-full ring-1 ring-[rgb(var(--text)/0.2)] transition group-hover:scale-105">
             <Image
               src={companyConfig.emblemPath}
               alt="SN Tech Solutions logo"
@@ -50,21 +46,21 @@ export function Navbar() {
             />
           </span>
           <span className="flex flex-col">
-            <span className="font-display text-sm font-bold leading-none">
+            <span className="font-display text-sm font-bold leading-tight">
               {companyConfig.name}
             </span>
-            <span className="mt-1 font-mono text-[10px] tracking-widest sn-accent">
+            <span className="sn-nav-tagline mt-1 text-[10px] tracking-wide sn-accent">
               SALES · SERVICE · SUPPORT
             </span>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 xl:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
           {NAV_LINKS.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-200/60 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-slate-800/60 dark:hover:text-white"
+              className="rounded-lg px-2.5 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-slate-200/60 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-slate-800/60 dark:hover:text-white"
             >
               {item.label}
             </Link>
@@ -78,7 +74,7 @@ export function Navbar() {
           <Link
             href="/#contact"
             aria-label="Get in touch"
-            className="theme-action hidden items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold shadow-lg transition hover:opacity-95 min-[420px]:inline-flex sm:px-4"
+            className="theme-action hidden items-center gap-1.5 rounded-md px-3 py-2 text-xs font-semibold transition hover:opacity-95 md:inline-flex sm:px-4"
           >
             <span>Get in touch</span>
           </Link>
@@ -86,9 +82,9 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label="Toggle navigation menu"
+            aria-label="Toggle navigation menu" aria-controls="mobile-navigation"
             aria-expanded={mobileOpen}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-300/80 bg-white/70 text-slate-700 xl:hidden dark:border-slate-700/80 dark:bg-slate-900/70 dark:text-slate-200"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-300/80 bg-white/70 text-slate-700 lg:hidden dark:border-slate-700/80 dark:bg-slate-900/70 dark:text-slate-200"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -96,8 +92,8 @@ export function Navbar() {
       </div>
 
       {mobileOpen ? (
-        <div className="border-t border-slate-200/80 bg-[rgb(var(--surface)/0.95)] px-4 py-4 backdrop-blur-xl xl:hidden dark:border-slate-800/80">
-          <nav className="grid grid-cols-2 gap-2" aria-label="Mobile navigation">
+        <div className="border-t border-slate-200/80 bg-[rgb(var(--surface)/0.95)] px-4 py-4 backdrop-blur-xl lg:hidden dark:border-slate-800/80">
+          <nav id="mobile-navigation" className="grid grid-cols-2 gap-2" aria-label="Mobile navigation">
             {NAV_LINKS.map((item) => (
               <Link
                 key={item.href}
@@ -108,6 +104,9 @@ export function Navbar() {
                 {item.label}
               </Link>
             ))}
+            <Link href="/#contact" onClick={() => setMobileOpen(false)} className="theme-action rounded-md px-3 py-2 text-sm font-semibold">Contact</Link>
+            <Link href="/#founder" onClick={() => setMobileOpen(false)} className="rounded-md border px-3 py-2 text-sm">Founder</Link>
+            <Link href="/#faq" onClick={() => setMobileOpen(false)} className="rounded-md border px-3 py-2 text-sm">FAQ</Link>
           </nav>
         </div>
       ) : null}

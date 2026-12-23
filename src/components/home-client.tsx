@@ -11,7 +11,6 @@ import { AboutAndFounderSection } from "@/components/sections/about-and-founder"
 import { ContactQuoteSection } from "@/components/sections/contact-quote";
 import {
   BackToTop,
-  ScrollProgress,
 } from "@/components/ui/motion-effects";
 
 export function HomeClient() {
@@ -25,12 +24,11 @@ export function HomeClient() {
 
   return (
     <>
-      <ScrollProgress />
       <Navbar />
       <main>
         <HeroSection />
-        <ServicesExplorerSection onSelectServiceQuote={jumpToEnquiry} />
         <SolutionsShowcaseSection />
+        <ServicesExplorerSection onSelectServiceQuote={jumpToEnquiry} />
         <InternshipsSection onEnquireInternship={() => jumpToEnquiry("Internship enquiry")} />
         <AboutAndFounderSection />
         <ContactQuoteSection preselectedTopic={selectedTopic} />

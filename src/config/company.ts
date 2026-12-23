@@ -42,11 +42,10 @@ export const companyConfig = {
   emblemPath: "/images/sntech-logo.jpg",
   bannerPath: "/images/sntech-banner.jpg",
   description:
-    "Win new customers, build better software and keep your IT running with a technology partner based in Ankola, Karnataka.",
+    "We build websites and business software, install CCTV and networks, supply IT equipment and provide ongoing maintenance.",
   aboutParagraphs: [
     "Satvik Nayak founded SN Tech Solutions in 2023 in Mogta, Ankola, in Karnataka's Uttara Kannada district. We work with businesses, educational institutions and individuals on the technology they use day to day.",
-    "For an office or campus, that can mean choosing computers, connecting rooms to a network, installing CCTV or setting up attendance systems. For a growing business, it can mean building an online store, connecting website enquiries to a CRM or helping customers discover the business through search.",
-    "We start by asking who will use the system, what equipment or software is already in place and where work slows down. Those details guide the solution, whether you need help with one laptop or a combination of software, networking and ongoing support.",
+    "We help offices and campuses choose computers, connect buildings, install CCTV and manage attendance. For businesses, we also develop websites, online stores and software integrations.",
   ],
   heroTypingSpecialties: [
     "Lead Generation & B2B Sales Support",
@@ -908,7 +907,7 @@ export const companyConfig = {
     eyebrow: "For Engineering Students",
     title: "Engineering internships in Ankola.",
     description:
-      "Engineering students can enquire about guided work in web development, Python, databases, AI applications, networking and IT support. The tasks and duration depend on available projects, mentor capacity and your course requirements.",
+      "Engineering students can enquire about project-based internships. Availability, duration and assignments depend on current projects, mentor capacity and course requirements.",
     tracks: [
       "Full-Stack Web Development",
       "Python Programming",
@@ -938,27 +937,27 @@ export const companyConfig = {
   processSteps: [
     {
       step: "01",
-      title: "Discover Who Uses It",
+      title: "Understand the requirement",
       description:
-        "We start by asking who will use the system, what equipment or software is already in place, and where work slows down.",
+        "Review your current setup, location, budget and what you need to change.",
     },
     {
       step: "02",
-      title: "Scope & Architecture",
+      title: "Agree the scope",
       description:
-        "We define a practical technical plan—from software stack and marketing channels to network, CCTV, and power backup sizing.",
+        "Agree on the work, equipment or software required, costs and schedule.",
     },
     {
       step: "03",
-      title: "Build & Deployment",
+      title: "Build and install",
       description:
-        "Iterative software builds, structured cabling, server/firewall setup, or security deployments executed cleanly.",
+        "Develop the software or install the equipment, configure it and test it before handover.",
     },
     {
       step: "04",
-      title: "Service & Support (AMC)",
+      title: "Support and maintenance",
       description:
-        "Scheduled preventive maintenance, troubleshooting, and continuous optimization keep your IT running smoothly.",
+        "Arrange troubleshooting and preventive maintenance according to the agreed support plan.",
     },
   ],
   faqs: [
