@@ -185,6 +185,11 @@ export function ContactQuoteSection({
                   <Globe className="h-3.5 w-3.5 sn-accent" />
                   Serving clients across {companyConfig.serviceCoverage}
                 </p>
+                <p className="mt-2 text-sm font-medium">Open daily: 9 AM–8 PM</p>
+                <a href="https://www.google.com/maps/place/SN+TECH+SOLUTIONS/data=!4m2!3m1!1s0x0:0x2ff57083e70001d3" target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-2 text-sm font-semibold sn-accent-hover">
+                  <MapPin className="h-4 w-4 sn-accent" />
+                  View our business on Google Maps
+                </a>
               </div>
             </div>
 
