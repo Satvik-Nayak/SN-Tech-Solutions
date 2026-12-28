@@ -12,8 +12,8 @@ const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mon
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://sntechsolutions.in";
 
-const socialTitle = "SN Tech Solutions | Sales, Service & Support";
-const socialDescription = "Website & app development, digital marketing, CCTV, networking, computers and AMC support. Based in Ankola, Karnataka | Serving India.";
+const socialTitle = "SN Tech Solutions | IT Services, CCTV & Web Development in Ankola";
+const socialDescription = "SN Tech Solutions provides CCTV installation, computer sales and service, networking, website development, software solutions and IT maintenance in Ankola and Uttara Kannada.";
 const socialImage = {
   url: new URL("/images/sntech-social-preview.jpg", siteUrl).href,
   width: 1024,
@@ -25,10 +25,10 @@ const socialImage = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${companyConfig.name} | ${companyConfig.tagline}`,
+    default: socialTitle,
     template: `%s | ${companyConfig.name}`,
   },
-  description: companyConfig.description,
+  description: socialDescription,
   keywords: [
     "SN Tech Solutions",
     "SN Tech Solutions Ankola",
@@ -63,21 +63,42 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   const orgJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "LocalBusiness",
+    "@id": new URL("/#business", siteUrl).href,
     name: companyConfig.name,
     url: siteUrl,
     email: companyConfig.email,
-    telephone: companyConfig.phone,
+    telephone: [companyConfig.alternatePhone, companyConfig.phone],
+    logo: new URL(companyConfig.emblemPath, siteUrl).href,
+    image: socialImage.url,
     foundingDate: companyConfig.founded,
     founder: { "@type": "Person", name: companyConfig.founder.name },
     address: {
       "@type": "PostalAddress",
+      streetAddress: "Mogta",
       addressLocality: "Ankola",
+      postalCode: "581344",
       addressRegion: "Karnataka",
       addressCountry: "IN",
     },
-    areaServed: companyConfig.serviceCoverage,
-    description: companyConfig.description,
+    areaServed: [
+      { "@type": "AdministrativeArea", name: "Uttara Kannada, Karnataka, India" },
+      { "@type": "Country", name: "India" },
+    ],
+    description: socialDescription,
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "IT, security and software services",
+      itemListElement: companyConfig.servicesCatalogue.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: service.title,
+          description: service.description,
+          areaServed: service.category === "infrastructure" || service.id === "industry-cctv-security" || service.id === "industry-networking-server" ? "Uttara Kannada, Karnataka, India" : companyConfig.serviceCoverage,
+        },
+      })),
+    },
   };
 
   return (
