@@ -12,6 +12,10 @@ const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mon
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://sntechsolutions.in";
 
+const businessMapUrl = "https://www.google.com/maps/place/SN+TECH+SOLUTIONS/data=!4m2!3m1!1s0x0:0x2ff57083e70001d3";
+const businessId = new URL("/#business", siteUrl).href;
+const websiteId = new URL("/#website", siteUrl).href;
+
 const socialTitle = "SN Tech Solutions | IT Services, CCTV & Web Development in Ankola";
 const socialDescription = "SN Tech Solutions provides CCTV installation, computer sales and service, networking, website development, software solutions and IT maintenance in Ankola and Uttara Kannada.";
 const socialImage = {
@@ -62,13 +66,20 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const orgJsonLd = {
-    "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    "@id": new URL("/#business", siteUrl).href,
+    "@id": businessId,
     name: companyConfig.name,
     url: siteUrl,
     email: companyConfig.email,
     telephone: [companyConfig.alternatePhone, companyConfig.phone],
+    hasMap: businessMapUrl,
+    sameAs: [businessMapUrl],
+    openingHoursSpecification: [{
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      opens: "09:00",
+      closes: "20:00",
+    }],
     logo: new URL(companyConfig.emblemPath, siteUrl).href,
     image: socialImage.url,
     foundingDate: companyConfig.founded,
@@ -82,6 +93,7 @@ export default function RootLayout({
       addressCountry: "IN",
     },
     areaServed: [
+      { "@type": "City", name: "Ankola, Karnataka, India" },
       { "@type": "AdministrativeArea", name: "Uttara Kannada, Karnataka, India" },
       { "@type": "Country", name: "India" },
     ],
@@ -94,11 +106,26 @@ export default function RootLayout({
         itemOffered: {
           "@type": "Service",
           name: service.title,
+          provider: { "@id": businessId },
           description: service.description,
           areaServed: service.category === "infrastructure" || service.id === "industry-cctv-security" || service.id === "industry-networking-server" ? "Uttara Kannada, Karnataka, India" : companyConfig.serviceCoverage,
         },
       })),
     },
+  };
+
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      orgJsonLd,
+      {
+        "@type": "WebSite",
+        "@id": websiteId,
+        name: companyConfig.name,
+        url: siteUrl,
+        publisher: { "@id": businessId },
+      },
+    ],
   };
 
   return (
@@ -112,7 +139,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
         <ThemeProvider>{children}</ThemeProvider>
         <WebsiteAnalytics />
