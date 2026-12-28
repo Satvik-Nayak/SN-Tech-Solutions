@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { WebsiteAnalytics } from "@/components/website-analytics";
 import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { companyConfig } from "@/config/company";
@@ -93,6 +94,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
         />
         <ThemeProvider>{children}</ThemeProvider>
+        <WebsiteAnalytics />
       </body>
     </html>
   );

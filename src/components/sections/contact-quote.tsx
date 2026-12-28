@@ -1,5 +1,7 @@
 "use client";
 
+import { trackEvent } from "@/lib/analytics";
+
 import React, { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -89,6 +91,7 @@ export function ContactQuoteSection({
     )}`;
 
     if (isPages) {
+      trackEvent("enquiry_intent");
       window.location.href = mailto;
       return;
     }
@@ -111,6 +114,7 @@ export function ContactQuoteSection({
         return;
       }
 
+      trackEvent("generate_lead");
       reset();
       setStatus({
         type: "success",
