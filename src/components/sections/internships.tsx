@@ -1,11 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
-import { ArrowRight, ChevronDown, GraduationCap } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { companyConfig } from "@/config/company";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
 export function InternshipsSection({
@@ -19,26 +17,18 @@ export function InternshipsSection({
   return (
     <section id="internships" className="sn-section sn-section-alt">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="glass-card relative overflow-hidden rounded-3xl p-7 sm:p-10 lg:p-12">
+        <div className="relative">
 
           <div className="grid gap-10 lg:grid-cols-12">
             {/* Left Info */}
             <div className="lg:col-span-5">
               <SectionHeading
-                eyebrow="Student programmes"
+                eyebrow=""
                 title="Engineering internships"
                 description={internships.description}
                 className="mb-6"
               />
 
-              <div className="mb-7 flex flex-wrap gap-2">
-                {internships.tracks.map((track) => (
-                  <Badge key={track} variant="purple">
-                    <GraduationCap className="h-3 w-3" />
-                    {track}
-                  </Badge>
-                ))}
-              </div>
 
               <button
                 type="button"
@@ -55,14 +45,7 @@ export function InternshipsSection({
               {internships.accordions.map((item, idx) => {
                 const isOpen = openIdx === idx;
                 return (
-                  <motion.div
-                    key={item.title}
-                    initial={{ opacity: 0, y: 12 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.35, delay: idx * 0.05 }}
-                    className="rounded-2xl border border-slate-200/80 bg-white/70 dark:border-slate-800 dark:bg-slate-900/60"
-                  >
+                  <div key={item.title} className="sn-accordion">
                     <button
                       type="button"
                       onClick={() => setOpenIdx(isOpen ? null : idx)}
@@ -82,7 +65,7 @@ export function InternshipsSection({
                         {item.body}
                       </div>
                     ) : null}
-                  </motion.div>
+                  </div>
                 );
               })}
             </div>

@@ -28,8 +28,8 @@ export function Footer() {
                 </p>
               </div>
             </div>
-            <p className="mt-4 font-mono text-xs sn-accent ">
-              &ldquo;{companyConfig.tagline}&rdquo;
+            <p className="mt-4 text-sm sn-accent">
+              {companyConfig.tagline}
             </p>
             <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
               Founder &amp; CEO:{" "}
@@ -46,11 +46,11 @@ export function Footer() {
 
           <div>
             <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Solutions &amp; Links
+              Explore
             </h3>
             <ul className="mt-4 grid grid-cols-2 gap-2 text-sm text-slate-600 dark:text-slate-300">
               <li><Link href="/#services" className="sn-accent-hover">All Services</Link></li>
-              <li><Link href="/#solutions" className="sn-accent-hover">Verticals</Link></li>
+              <li><Link href="/#solutions" className="sn-accent-hover">Solutions</Link></li>
               <li><Link href="/#internships" className="sn-accent-hover">Internships</Link></li>
               <li><Link href="/#about" className="sn-accent-hover">About Company</Link></li>
               <li><Link href="/#founder" className="sn-accent-hover">Leadership</Link></li>
@@ -71,7 +71,7 @@ export function Footer() {
 
           <div>
             <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Headquarters &amp; Contact
+              Contact
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
               <li className="flex items-start gap-2">
@@ -80,7 +80,7 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4 shrink-0 sn-accent" />
-                <a href={`mailto:${companyConfig.email}`} className="sn-accent-hover">
+                <a href={`mailto:${companyConfig.email}`} className="sn-accent-hover break-all">
                   {companyConfig.email}
                 </a>
               </li>

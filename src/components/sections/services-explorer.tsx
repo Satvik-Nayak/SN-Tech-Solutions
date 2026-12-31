@@ -1,33 +1,18 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { motion } from "framer-motion";
 import {
   ArrowRight,
   Check,
   ChevronDown,
-  Code2,
-  Layers,
   Search,
-  Server,
-  Target,
-  TrendingUp,
 } from "lucide-react";
 import {
   companyConfig,
   type VerticalCategoryId,
 } from "@/config/company";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-
-const ICONS = {
-  target: Target,
-  trending: TrendingUp,
-  code: Code2,
-  layers: Layers,
-  server: Server,
-};
 
 export function ServicesExplorerSection({
   onSelectServiceQuote,
@@ -54,7 +39,7 @@ export function ServicesExplorerSection({
 
   const displayedServices =
     activeCategory === "all" && !query.trim() && !showAllInAllMode
-      ? filteredServices.slice(0, 9)
+      ? companyConfig.verticalSummaries.flatMap(v => filteredServices.filter(s => s.category === v.id).slice(0, v.id === "sales" ? 1 : 2)).sort((a, b) => Number(b.category === "infrastructure") - Number(a.category === "infrastructure"))
       : filteredServices;
 
   const counts = useMemo(() => {
@@ -69,53 +54,22 @@ export function ServicesExplorerSection({
     <section id="services" className="sn-section sn-section-base">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Service catalogue"
-          title="Find the service you need"
-          description="Browse software, marketing, CCTV, networking and IT support. Search for a specific service or choose a category."
+          eyebrow=""
+          title="Service directory"
+          description="Search all 60 services or choose a category to narrow your results."
         />
 
-        {/* 5 Core Divisions Overview Cards */}
-        <div className="mb-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {companyConfig.verticalSummaries.map((v) => {
-            const Icon = ICONS[v.iconName];
-            const active = activeCategory === v.id;
-            return (
-              <button
-                key={v.id}
-                type="button"
-                onClick={() => {
-                  setActiveCategory(v.id);
-                  setShowAllInAllMode(true);
-                }}
-                className={cn(
-                  "glass-card flex flex-col items-start rounded-2xl p-5 text-left transition-colors",
-                  active
-                    ? "border-cyan-500 ring-1 ring-cyan-500/40"
-                    : "sn-border-hover"
-                )}
-              >
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl sn-accent-surface sn-accent">
-                  <Icon className="h-5 w-5" />
-                </span>
-                <h3 className="mt-3 font-display text-sm font-bold">{v.title}</h3>
-                <p className="mt-1 font-mono text-[11px] sn-accent ">
-                  {counts[v.id]} services
-                </p>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Search & Filter Controls */}
-        <div className="mb-8 flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by service category">
+        {/* Search & filter */}
+        <div className="sn-directory-controls mb-6 flex flex-col gap-4">
+          <div className="sn-directory-filters flex flex-wrap gap-2" role="group" aria-label="Filter by service category">
             <button
               type="button"
+              aria-pressed={activeCategory === "all"}
               onClick={() => setActiveCategory("all")}
               className={cn(
-                "rounded-full px-3.5 py-2 text-xs font-semibold transition",
+                "rounded-md px-3.5 py-2 text-sm font-semibold transition",
                 activeCategory === "all"
-                  ? "theme-action shadow"
+                  ? "theme-action"
                   : "border border-slate-300 bg-white/70 text-slate-700 hover:border-cyan-500 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-300"
               )}
             >
@@ -125,11 +79,12 @@ export function ServicesExplorerSection({
               <button
                 key={v.id}
                 type="button"
+                aria-pressed={activeCategory === v.id}
                 onClick={() => setActiveCategory(v.id)}
                 className={cn(
-                  "rounded-full px-3.5 py-2 text-xs font-semibold transition",
+                  "rounded-md px-3.5 py-2 text-sm font-semibold transition",
                   activeCategory === v.id
-                    ? "theme-action shadow"
+                    ? "theme-action"
                     : "border border-slate-300 bg-white/70 text-slate-700 hover:border-cyan-500 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-300"
                 )}
               >
@@ -138,7 +93,7 @@ export function ServicesExplorerSection({
             ))}
           </div>
 
-          <div className="relative w-full lg:w-72">
+          <div className="relative w-full max-w-xl">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               type="search"
@@ -151,8 +106,8 @@ export function ServicesExplorerSection({
           </div>
         </div>
 
-        <p className="mb-5 font-mono text-xs text-slate-500 dark:text-slate-400">
-          Showing {displayedServices.length} of {filteredServices.length} matching services
+        <p aria-live="polite" className="mb-5 text-sm text-slate-500 dark:text-slate-400">
+          {activeCategory === "all" && !query.trim() && !showAllInAllMode ? "Featured services · " : ""}Showing {displayedServices.length} of {filteredServices.length} services
         </p>
 
         {displayedServices.length === 0 ? (
@@ -171,24 +126,17 @@ export function ServicesExplorerSection({
           </div>
         ) : (
           <div className="sn-catalogue-grid">
-            {displayedServices.map((srv, idx) => (
-              <motion.article
-                key={srv.id}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{ duration: 0.3, delay: (idx % 6) * 0.03 }}
-                className="glass-card flex flex-col rounded-2xl p-6 transition-colors sn-border-hover"
-              >
-                <Badge variant="cyan" className="w-fit text-[10px]">
+            {displayedServices.map((srv) => (
+              <article key={srv.id} className="sn-service-entry flex flex-col">
+                <p className="sn-service-category">
                   {srv.categoryLabel}
-                </Badge>
-                <h3 className="mt-3 font-display text-lg font-bold">{srv.title}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                </p>
+                <h3 className="mt-2 font-display text-xl font-semibold">{srv.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                   {srv.description}
                 </p>
 
-                <details className="group mt-4 rounded-xl border border-slate-200/70 bg-white/60 px-3.5 py-2.5 dark:border-slate-800 dark:bg-slate-900/50">
+                <details className="group mt-3 border-t border-slate-200/70 py-2.5 dark:border-slate-800">
                   <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-200">
                     <span>What&apos;s included</span>
                     <ChevronDown className="h-3.5 w-3.5 sn-accent transition-transform group-open:rotate-180" />
@@ -197,7 +145,7 @@ export function ServicesExplorerSection({
                     {srv.included.map((inc) => (
                       <li
                         key={inc}
-                        className="flex items-start gap-2 text-[11px] text-slate-600 dark:text-slate-400"
+                        className="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-300"
                       >
                         <Check className="mt-0.5 h-3 w-3 shrink-0 sn-accent" />
                         <span>{inc}</span>
@@ -206,17 +154,17 @@ export function ServicesExplorerSection({
                   </ul>
                 </details>
 
-                <div className="mt-auto pt-4">
+                <div className="mt-auto pt-2">
                   <button
                     type="button"
                     onClick={() => onSelectServiceQuote(srv.title)}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold sn-accent transition hover:underline "
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold sn-accent transition hover:underline "
                   >
-                    <span>Enquire about this service</span>
+                    <span>Request a quote</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </button>
                 </div>
-              </motion.article>
+              </article>
             ))}
           </div>
         )}
@@ -229,7 +177,7 @@ export function ServicesExplorerSection({
               className="inline-flex items-center gap-2 rounded-xl border sn-accent-border sn-accent-surface px-6 py-3 text-sm font-semibold sn-accent transition sn-accent-surface "
             >
               {showAllInAllMode
-                ? "Show compact preview (9 services)"
+                ? "Show featured services (9)"
                 : `Browse all ${filteredServices.length} services`}
             </button>
           </div>
