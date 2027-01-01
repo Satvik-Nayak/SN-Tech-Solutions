@@ -22,6 +22,8 @@ if(mode==='cloudflare'){
    const tags='<link rel="canonical" href="'+esc(canonical)+'"><meta property="og:type" content="website"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(desc)+'"><meta property="og:url" content="'+esc(canonical)+'"><meta property="og:image" content="'+image+'"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="'+image+'"><script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,'\\u003c')+'</script>';
    const page=html.replace('noindex,nofollow','index,follow').replace(/<title>.*?<\/title>/,'<title>'+esc(title)+'</title>').replace(/<meta name="description" content="[^"]*"\s*\/?>/,'<meta name="description" content="'+esc(desc)+'">').replace('</head>',tags+'</head>');
    const file=resolve(dest,'.'+route,'index.html');mkdirSync(dirname(file),{recursive:true});writeFileSync(file,page);
+   // The old services.html URL must render this directory, not redirect back to /#services.
+   if(route==='/services')writeFileSync(resolve(dest,'services.html'),page);
  }
  mkdirSync(dest+'/admin',{recursive:true});
  writeFileSync(dest+'/admin/index.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta http-equiv="refresh" content="0;url=https://sn-tech-solutions.pages.dev/admin"><title>SN Tech Solutions Admin</title></head><body><a href="https://sn-tech-solutions.pages.dev/admin">Open secure admin portal</a></body></html>');

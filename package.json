@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "npm --prefix redesign run dev",
-    "build": "npm --prefix redesign ci --include=dev --no-audit --no-fund && npm --prefix redesign run build:github && node -e \"const fs=require('fs');for(const f of ['services.html','insights.html'])fs.copyFileSync('public/'+f,'out/'+f)\"",
+    "build": "npm --prefix redesign ci --include=dev --no-audit --no-fund && npm --prefix redesign run build:github && node -e \"const fs=require('fs');fs.copyFileSync('public/insights.html','out/insights.html');if(!fs.readFileSync('out/services.html').equals(fs.readFileSync('out/services/index.html')))throw Error('Services route mismatch')\"",
     "start": "npm --prefix redesign start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
