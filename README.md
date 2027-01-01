@@ -1,3 +1,13 @@
+# SN Tech Solutions — Website 2.0
+
+**Public website:** https://sntechsolutions.in/ (GitHub Pages)
+
+**Administrator portal:** https://sn-tech-solutions.pages.dev/admin (Cloudflare Pages and D1)
+
+The redesigned React website and Cloudflare API are in [redesign/](redesign/README.md). Public deployment retains the existing domain and GitHub Pages workflow. Install dependencies and run `npm run build` to generate the GitHub Pages `out/` directory. Run `npm run test:redesign` after installing the redesign dependencies to exercise its local API and storage workflows. The production D1 binding and credentials are managed in Cloudflare, never in this repository.
+
+## Earlier website source (retained)
+
 # SN Tech Solutions — Official Business Website
 
 Modern, responsive Next.js business website for **SN Tech Solutions** (*"Your Trusted Partner for Smart Technology Solutions."*), built with **Next.js App Router**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, **Lucide Icons**, **React Hook Form**, **Zod**, and **Resend**.

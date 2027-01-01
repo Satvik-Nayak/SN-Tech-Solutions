@@ -3,11 +3,15 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "dev": "npm --prefix redesign run dev",
+    "build": "npm --prefix redesign ci --include=dev --no-audit --no-fund && npm --prefix redesign run build:github && node -e \"const fs=require('fs');for(const f of ['services.html','insights.html'])fs.copyFileSync('public/'+f,'out/'+f)\"",
+    "start": "npm --prefix redesign start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:legacy": "next build",
+    "dev:legacy": "next dev",
+    "start:legacy": "next start",
+    "test:redesign": "npm --prefix redesign test"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",
