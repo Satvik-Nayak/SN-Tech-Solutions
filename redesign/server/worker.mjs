@@ -1,5 +1,5 @@
 import {types,publicTypes,adminTypes,seedRecords} from '../src/data.js';
-import {digest,randomHex,verifyPassword} from './auth.mjs';
+import {digest,randomHex,verifyPassword,passwordHash} from './auth.mjs';
 const limit=1_500_000;
 const json=(data,status=200,headers={})=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store',...headers}});
 const error=(message,status=400)=>json({error:message},status);
@@ -54,7 +54,33 @@ function sanitize(type,input,admin=true){
  return out;
 }
 const sessionToken=req=>req.headers.get('Cookie')?.match(/(?:^|;\s*)sn_session=([a-f0-9]{64})(?:;|$)/)?.[1];
-async function authorized(db,req){const t=sessionToken(req);return t&&await first(db,'SELECT token_hash FROM sessions WHERE token_hash=? AND expires_at>?',await digest(t),Date.now())}
+// Production credentials are private D1 metadata, not public catalogue records.
+const authKey='admin_auth_v1';
+async function adminAuth(db,env){
+ const row=await first(db,'SELECT value FROM app_meta WHERE key=?',authKey);
+ if(!row)return {passwordHash:env.ADMIN_PASSWORD_HASH,stored:null};
+ const value=JSON.parse(row.value);
+ if(!/^[a-f0-9]{32}:[a-f0-9]{64}$/.test(value.passwordHash)||! /^[a-f0-9]{64}$/.test(value.recoveryHash))throw Error('Invalid administrator configuration.');
+ return {...value,stored:row.value};
+}
+const sessionDigest=(token,auth)=>digest(auth.stored?token+':'+auth.passwordHash:token);
+async function authorized(db,req,auth){const t=sessionToken(req);return t&&await first(db,'SELECT token_hash FROM sessions WHERE token_hash=? AND expires_at>?',await sessionDigest(t,auth),Date.now())}
+const normalizeRecovery=v=>typeof v==='string'&&v.length<=64?v.trim().toLowerCase().replace(/-/g,''):'';
+function secureEqual(a,b){if(typeof a!=='string'||typeof b!=='string'||a.length!==b.length)return false;let diff=0;for(let i=0;i<a.length;i++)diff|=a.charCodeAt(i)^b.charCodeAt(i);return diff===0}
+async function resetPassword(db,req,env,ip,auth){
+ if(!env.ADMIN_EMAIL||!auth.stored)return error('Password recovery is not configured. Contact the website administrator.',503);
+ if(!await rateLimit(db,'recover:'+await digest(ip),5,900))return error('Too many attempts. Try again in 15 minutes.',429);
+ const input=await body(req),code=normalizeRecovery(input.recoveryCode);
+ const candidate=typeof input.password==='string'?input.password:'';
+ if(candidate.length<12||candidate.length>256||candidate!==candidate.trim())return error('Choose a password with 12–256 characters and no leading or trailing spaces.');
+ const correctEmail=asText(input.email,200).toLowerCase()===env.ADMIN_EMAIL.toLowerCase();
+ if(!/^[a-f0-9]{32}$/.test(code)||!secureEqual(await digest(code),auth.recoveryHash)||!correctEmail)return error('Invalid email or recovery code.',401);
+ const nextCode=randomHex(16),next=JSON.stringify({passwordHash:await passwordHash(candidate),recoveryHash:await digest(nextCode)});
+ // Compare-and-swap makes each recovery code single use, even for concurrent requests.
+ const result=await run(db,'UPDATE app_meta SET value=? WHERE key=? AND value=?',next,authKey,auth.stored);
+ if(Number(result.meta?.changes)!==1)return error('Recovery code has already been used. Sign in or use your newest code.',409);
+ return json({ok:true,recoveryCode:nextCode},200,{'Set-Cookie':cookie(req,'',0)});
+}
 function cookie(req,token,age){return 'sn_session='+token+'; Path=/; HttpOnly; SameSite=Strict; Max-Age='+age+(new URL(req.url).protocol==='https:'?'; Secure':'')}
 async function body(req){const raw=await req.arrayBuffer();if(raw.byteLength>limit)throw Error('Request is too large.');return JSON.parse(new TextDecoder().decode(raw))}
 const events=['page_view','enquiry_sent','application_sent','whatsapp_click','phone_click','review_sent'];
@@ -103,17 +129,29 @@ async function api(req,env,url){
   return json({id,message:env.PREVIEW!=='false'?'Saved to the isolated preview database. No message was sent.':type==='reviews'?'Review submitted for moderation.':'Request received. Our team will follow up.'},201);
  }
  if(path[1]!=='admin')return error('Not found.',404);
+ const auth=await adminAuth(db,env);
+ if(method==='POST'&&path[2]==='reset-password')return resetPassword(db,req,env,ip,auth);
  if(method==='POST'&&path[2]==='login'){
-  if(!env.ADMIN_EMAIL||!env.ADMIN_PASSWORD_HASH)return error('Administrator is not configured.',503);
+  if(!env.ADMIN_EMAIL||!auth.passwordHash)return error('Administrator is not configured.',503);
   if(!await rateLimit(db,'login:'+await digest(ip),8,900))return error('Too many attempts. Try again in 15 minutes.',429);
   const input=await body(req);const pass=asText(input.password,256);
-  const valid=await verifyPassword(pass,env.ADMIN_PASSWORD_HASH);
+  const valid=await verifyPassword(pass,auth.passwordHash);
   if(!valid||asText(input.email,200).toLowerCase()!==env.ADMIN_EMAIL.toLowerCase())return error('Invalid email or password.',401);
-  const token=randomHex();await run(db,'DELETE FROM sessions WHERE expires_at<=?',Date.now());await run(db,'INSERT INTO sessions(token_hash,expires_at) VALUES(?,?)',await digest(token),Date.now()+8*3600000);
+  const token=randomHex();await run(db,'DELETE FROM sessions WHERE expires_at<=?',Date.now());await run(db,'INSERT INTO sessions(token_hash,expires_at) VALUES(?,?)',await sessionDigest(token,auth),Date.now()+8*3600000);
   return json({ok:true},200,{'Set-Cookie':cookie(req,token,8*3600)});
  }
- if(!await authorized(db,req))return error('Sign in to continue.',401);
- if(method==='POST'&&path[2]==='logout'){await run(db,'DELETE FROM sessions WHERE token_hash=?',await digest(sessionToken(req)));return json({ok:true},200,{'Set-Cookie':cookie(req,'',0)})}
+ if(!await authorized(db,req,auth))return error('Sign in to continue.',401);
+ if(method==='POST'&&path[2]==='recovery-code'){
+  if(!auth.stored)return error('Password recovery is not configured.',503);
+  if(!await rateLimit(db,'recover:'+await digest(ip),5,900))return error('Too many attempts. Try again in 15 minutes.',429);
+  const input=await body(req);
+  if(!await verifyPassword(asText(input.password,256),auth.passwordHash))return error('Invalid password.',401);
+  const code=randomHex(16),next=JSON.stringify({passwordHash:auth.passwordHash,recoveryHash:await digest(code)});
+  const result=await run(db,'UPDATE app_meta SET value=? WHERE key=? AND value=?',next,authKey,auth.stored);
+  if(Number(result.meta?.changes)!==1)return error('Account security changed. Please try again.',409);
+  return json({ok:true,recoveryCode:code});
+ }
+ if(method==='POST'&&path[2]==='logout'){await run(db,'DELETE FROM sessions WHERE token_hash=?',await sessionDigest(sessionToken(req),auth));return json({ok:true},200,{'Set-Cookie':cookie(req,'',0)})}
  if(method==='GET'&&path[2]==='session')return json({email:env.ADMIN_EMAIL,preview:env.PREVIEW!=='false'});
  if(method==='GET'&&path[2]==='records'){
   const rows=await all(db,'SELECT * FROM records ORDER BY updated_at DESC,id');return json({records:rows.map(decode),analytics:await all(db,'SELECT * FROM analytics ORDER BY day DESC LIMIT 300')});
